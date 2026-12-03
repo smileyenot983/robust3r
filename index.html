@@ -162,14 +162,12 @@
   <section class="wrap section" id="method" aria-labelledby="method-title">
     <div class="section-head">
       <div><h2 id="method-title">Method Overview</h2></div>
-      <p>When RGB drops out, the depth encoder takes over and the recurrent decoder keeps updating the same scene state. Each frame produces pointmaps, confidence, and camera pose.</p>
     </div>
 
     <div class="method-overview">
       <figure class="method-figure">
-        <h3>Architecture</h3>
         <img src="static/images/architecture_simple.svg" width="1560" height="590" loading="lazy" alt="Robust3R architecture: RGB or depth observations interact with scene state, then condition prior features that are added back into the observation stream. Inputs illustrate RGB dropout, noisy and missing depth, and an inconsistent camera prior.">
-        <figcaption>Each frame uses RGB when available, with valid depth as fallback; the same depth also supplies optional geometric guidance. State-conditioned observation features refine prior features before residual injection into the observation stream. This exchange is interleaved after each of the first four decoder blocks, while a fixed-size scene state persists across frames. Input failures are schematic illustrations.</figcaption>
+        <figcaption>Robust3R processes frames causally, updating a fixed-size scene memory and predicting pointmaps and camera poses. A dedicated depth encoder supplies observations when RGB is missing. Within the decoder, feedback from observations informed by scene memory refines optional depth and camera-prior features before they guide reconstruction, helping the model use unreliable geometric inputs.</figcaption>
       </figure>
     </div>
     <details class="method-evidence">
