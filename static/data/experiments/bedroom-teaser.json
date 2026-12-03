@@ -1,0 +1,334 @@
+{
+  "scene": "ScanNet scene0734_00",
+  "selected_frames": 40,
+  "selection": "40 evenly spaced views from the 90 prepared views, in recorded order. Scene chosen for visual readability.",
+  "outage_frames": [
+    11,
+    30
+  ],
+  "depth": "Available on every selected frame. Camera priors withheld.",
+  "settings": {
+    "model_update_type": "state_afg_img_ttt3r",
+    "afg_tau": 1.0,
+    "afg_pose_tau": 1.0,
+    "fast_inference": true,
+    "fully_recurrent": true,
+    "revisit": 1
+  },
+  "size": 512,
+  "precision": "tf32",
+  "checkpoint": "weights/checkpoint_v64_bcore1.pth",
+  "checkpoint_sha256": "dc5a7704ddb01328f247c93879f4a34973540b7a362220325447fb407741cb22",
+  "script_sha256": "6ca16cd1f53ecee709e06299391e30f82544df7fa318eef89159ff473f749eae",
+  "inference_seconds": 5.426347026601434,
+  "hardware": "NVIDIA A40",
+  "frames": [
+    {
+      "selected_frame": 1,
+      "source_frame": "frame_0000.jpg",
+      "rgb_available": true,
+      "points": 47714,
+      "depth_abs_rel": 0.06951377540826797
+    },
+    {
+      "selected_frame": 2,
+      "source_frame": "frame_0002.jpg",
+      "rgb_available": true,
+      "points": 47650,
+      "depth_abs_rel": 0.06619146466255188
+    },
+    {
+      "selected_frame": 3,
+      "source_frame": "frame_0004.jpg",
+      "rgb_available": true,
+      "points": 47721,
+      "depth_abs_rel": 0.06658186763525009
+    },
+    {
+      "selected_frame": 4,
+      "source_frame": "frame_0006.jpg",
+      "rgb_available": true,
+      "points": 47721,
+      "depth_abs_rel": 0.06705362349748611
+    },
+    {
+      "selected_frame": 5,
+      "source_frame": "frame_0009.jpg",
+      "rgb_available": true,
+      "points": 47799,
+      "depth_abs_rel": 0.06670960038900375
+    },
+    {
+      "selected_frame": 6,
+      "source_frame": "frame_0011.jpg",
+      "rgb_available": true,
+      "points": 47671,
+      "depth_abs_rel": 0.065681092441082
+    },
+    {
+      "selected_frame": 7,
+      "source_frame": "frame_0013.jpg",
+      "rgb_available": true,
+      "points": 47810,
+      "depth_abs_rel": 0.06096450611948967
+    },
+    {
+      "selected_frame": 8,
+      "source_frame": "frame_0015.jpg",
+      "rgb_available": true,
+      "points": 47977,
+      "depth_abs_rel": 0.06145216524600983
+    },
+    {
+      "selected_frame": 9,
+      "source_frame": "frame_0018.jpg",
+      "rgb_available": true,
+      "points": 47677,
+      "depth_abs_rel": 0.06369151175022125
+    },
+    {
+      "selected_frame": 10,
+      "source_frame": "frame_0020.jpg",
+      "rgb_available": true,
+      "points": 47424,
+      "depth_abs_rel": 0.06291463226079941
+    },
+    {
+      "selected_frame": 11,
+      "source_frame": "frame_0022.jpg",
+      "rgb_available": false,
+      "points": 45712,
+      "depth_abs_rel": 0.04893020913004875
+    },
+    {
+      "selected_frame": 12,
+      "source_frame": "frame_0025.jpg",
+      "rgb_available": false,
+      "points": 45480,
+      "depth_abs_rel": 0.04057532921433449
+    },
+    {
+      "selected_frame": 13,
+      "source_frame": "frame_0027.jpg",
+      "rgb_available": false,
+      "points": 45273,
+      "depth_abs_rel": 0.038768138736486435
+    },
+    {
+      "selected_frame": 14,
+      "source_frame": "frame_0029.jpg",
+      "rgb_available": false,
+      "points": 45652,
+      "depth_abs_rel": 0.037230588495731354
+    },
+    {
+      "selected_frame": 15,
+      "source_frame": "frame_0031.jpg",
+      "rgb_available": false,
+      "points": 44889,
+      "depth_abs_rel": 0.041897233575582504
+    },
+    {
+      "selected_frame": 16,
+      "source_frame": "frame_0034.jpg",
+      "rgb_available": false,
+      "points": 45012,
+      "depth_abs_rel": 0.03644762560725212
+    },
+    {
+      "selected_frame": 17,
+      "source_frame": "frame_0036.jpg",
+      "rgb_available": false,
+      "points": 44791,
+      "depth_abs_rel": 0.03727322816848755
+    },
+    {
+      "selected_frame": 18,
+      "source_frame": "frame_0038.jpg",
+      "rgb_available": false,
+      "points": 44925,
+      "depth_abs_rel": 0.031216857954859734
+    },
+    {
+      "selected_frame": 19,
+      "source_frame": "frame_0041.jpg",
+      "rgb_available": false,
+      "points": 44616,
+      "depth_abs_rel": 0.028217792510986328
+    },
+    {
+      "selected_frame": 20,
+      "source_frame": "frame_0043.jpg",
+      "rgb_available": false,
+      "points": 44990,
+      "depth_abs_rel": 0.023235836997628212
+    },
+    {
+      "selected_frame": 21,
+      "source_frame": "frame_0045.jpg",
+      "rgb_available": false,
+      "points": 45491,
+      "depth_abs_rel": 0.021759606897830963
+    },
+    {
+      "selected_frame": 22,
+      "source_frame": "frame_0047.jpg",
+      "rgb_available": false,
+      "points": 45915,
+      "depth_abs_rel": 0.03076985664665699
+    },
+    {
+      "selected_frame": 23,
+      "source_frame": "frame_0050.jpg",
+      "rgb_available": false,
+      "points": 45483,
+      "depth_abs_rel": 0.027177156880497932
+    },
+    {
+      "selected_frame": 24,
+      "source_frame": "frame_0052.jpg",
+      "rgb_available": false,
+      "points": 46500,
+      "depth_abs_rel": 0.021957268938422203
+    },
+    {
+      "selected_frame": 25,
+      "source_frame": "frame_0054.jpg",
+      "rgb_available": false,
+      "points": 45478,
+      "depth_abs_rel": 0.023745764046907425
+    },
+    {
+      "selected_frame": 26,
+      "source_frame": "frame_0057.jpg",
+      "rgb_available": false,
+      "points": 44985,
+      "depth_abs_rel": 0.021717876195907593
+    },
+    {
+      "selected_frame": 27,
+      "source_frame": "frame_0059.jpg",
+      "rgb_available": false,
+      "points": 44302,
+      "depth_abs_rel": 0.02064100094139576
+    },
+    {
+      "selected_frame": 28,
+      "source_frame": "frame_0061.jpg",
+      "rgb_available": false,
+      "points": 44891,
+      "depth_abs_rel": 0.02295985445380211
+    },
+    {
+      "selected_frame": 29,
+      "source_frame": "frame_0063.jpg",
+      "rgb_available": false,
+      "points": 44438,
+      "depth_abs_rel": 0.02716987207531929
+    },
+    {
+      "selected_frame": 30,
+      "source_frame": "frame_0066.jpg",
+      "rgb_available": false,
+      "points": 44430,
+      "depth_abs_rel": 0.02516023814678192
+    },
+    {
+      "selected_frame": 31,
+      "source_frame": "frame_0068.jpg",
+      "rgb_available": true,
+      "points": 48127,
+      "depth_abs_rel": 0.05775194615125656
+    },
+    {
+      "selected_frame": 32,
+      "source_frame": "frame_0070.jpg",
+      "rgb_available": true,
+      "points": 48024,
+      "depth_abs_rel": 0.05564175173640251
+    },
+    {
+      "selected_frame": 33,
+      "source_frame": "frame_0073.jpg",
+      "rgb_available": true,
+      "points": 48208,
+      "depth_abs_rel": 0.04079112783074379
+    },
+    {
+      "selected_frame": 34,
+      "source_frame": "frame_0075.jpg",
+      "rgb_available": true,
+      "points": 48421,
+      "depth_abs_rel": 0.044102780520915985
+    },
+    {
+      "selected_frame": 35,
+      "source_frame": "frame_0077.jpg",
+      "rgb_available": true,
+      "points": 48270,
+      "depth_abs_rel": 0.036133892834186554
+    },
+    {
+      "selected_frame": 36,
+      "source_frame": "frame_0079.jpg",
+      "rgb_available": true,
+      "points": 48460,
+      "depth_abs_rel": 0.04174468666315079
+    },
+    {
+      "selected_frame": 37,
+      "source_frame": "frame_0082.jpg",
+      "rgb_available": true,
+      "points": 48517,
+      "depth_abs_rel": 0.039399679750204086
+    },
+    {
+      "selected_frame": 38,
+      "source_frame": "frame_0084.jpg",
+      "rgb_available": true,
+      "points": 47741,
+      "depth_abs_rel": 0.06827709823846817
+    },
+    {
+      "selected_frame": 39,
+      "source_frame": "frame_0086.jpg",
+      "rgb_available": true,
+      "points": 48529,
+      "depth_abs_rel": 0.09364566951990128
+    },
+    {
+      "selected_frame": 40,
+      "source_frame": "frame_0089.jpg",
+      "rgb_available": true,
+      "points": 48758,
+      "depth_abs_rel": 0.10058914870023727
+    }
+  ],
+  "reference": "Frozen copy of this same run at selected frame 10, for visualizing map growth. Not a competing method.",
+  "colors": "RGB-observed points use input colors. Depth-only points are rendered neutral gray, with newly added points briefly highlighted blue. Withheld RGB is not used to color the displayed reconstruction.",
+  "presentation": {
+    "renderer": "Perspective projection with per-pixel depth buffering and 1-pixel cross splats",
+    "camera_eye": [
+      0,
+      -0.3,
+      -0.8
+    ],
+    "camera_target": [
+      0,
+      -0.25,
+      3
+    ],
+    "horizontal_fov_degrees": 64,
+    "fixed_viewpoint": true,
+    "frozen_reference_last_view": 10,
+    "video_frames": 135,
+    "fps": 12,
+    "timing": "Illustrative playback; not inference speed",
+    "render_script_sha256": "065a6d458adc8c8cfe887e194b572f1da2024774dc6a1471afe633e7b7c83089",
+    "portrait": {
+      "width": 720,
+      "height": 1450,
+      "source": "Crops and resizes of the same perspective-rendered frames; unchanged camera, geometry, and timing."
+    }
+  }
+}

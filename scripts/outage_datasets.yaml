@@ -1,0 +1,102 @@
+# Paths are expanded from environment variables, with Docker defaults in the CLI.
+# sample_from: all spans the full prepared sequence, including first/last frames.
+# An integer explicitly restricts sampling to the first N source frames.
+# Root/target/kwargs reuse the evaluation registry. Edit to match prepared data.
+datasets:
+  7scenes:
+    target: eval.benchmark.data.SevenScenes
+    root: $RGBD_ROOT/seven_scenes
+    sample_from: all
+    kwargs: {split: null, seed: 42, full_video: true}
+  nrgbd:
+    target: eval.benchmark.data.NRGBD
+    root: $RGBD_ROOT/nrgbd
+    sample_from: all
+    kwargs: {split: test, seed: 42, full_video: true}
+  scannet:
+    target: eval.benchmark.data.Scannet
+    root: $SCANNET_ROOT
+    sample_from: all
+    kwargs: {split: test, seed: 42, full_video: true}
+  scannet_small:
+    target: eval.benchmark.data.ScannetSmall
+    root: $RGBD_ROOT/scannet_small
+    sample_from: all
+    kwargs: {split: test, seed: 42, full_video: true}
+  dl3dv:
+    target: eval.benchmark.data.DL3DV
+    root: $RGBD_ROOT/dl3dv
+    sample_from: all
+    kwargs: {split: test, seed: 42, depth_percentile: 98.0}
+  tum_sensor:
+    target: eval.benchmark.data.Tum
+    root: $RGBD_ROOT/tum/tum
+    sample_from: all
+    kwargs: {split: test, seed: 42, full_video: true}
+  bonn_sensor:
+    target: eval.benchmark.data.Bonn
+    root: $RGBD_ROOT/rgbd_bonn_dataset
+    scene_glob: '*'  # Override legacy loader's first-ten-scene subset.
+    sample_from: all
+    kwargs: {split: test, seed: 42, full_video: true}
+  tum_estimated:
+    target: eval.benchmark.data.FlatRGBDPose
+    root: $RGBD_ROOT/matthew/tum
+    sample_from: all
+    kwargs:
+      split: test
+      seed: 42
+      dataset_name: tum
+      intrinsics: [535.4, 539.2, 320.1, 247.6]
+      depth_divisor: 1000.0
+      pose_convention: camera_to_world
+  bonn_estimated:
+    target: eval.benchmark.data.FlatRGBDPose
+    root: $RGBD_ROOT/matthew/rgbd_bonn_dataset
+    sample_from: all
+    kwargs:
+      split: test
+      seed: 42
+      dataset_name: bonn
+      intrinsics: [543.0, 543.0, 316.0, 238.0]
+      depth_divisor: 1000.0
+      pose_convention: camera_to_world
+  scannet_estimated:
+    target: eval.benchmark.data.FlatRGBDPose
+    root: $RGBD_ROOT/matthew/scannet_small
+    sample_from: all
+    kwargs:
+      split: test
+      seed: 42
+      dataset_name: scannet_small
+      intrinsics: [578.0, 578.0, 319.0, 243.0]
+      depth_divisor: 1000.0
+      pose_convention: camera_to_world
+  kitti_odometry:
+    target: eval.benchmark.data.KITTIOdometry
+    root: $RGBD_ROOT/kitti/dataset
+    sample_from: all
+    kwargs:
+      split: test
+      seed: 42
+      sequences: ['00', '01', '02', '03', '05']
+      camera_id: 2
+      max_depth: 80.0
+  sintel:
+    target: eval.benchmark.data.Sintel
+    root: $RGBD_ROOT/sintel/training
+    scene_glob: 'final/*'
+    sample_from: all
+    kwargs: {split: test, seed: 42, full_video: true}
+  waymo:
+    target: eval.benchmark.data.Waymo
+    root: $RGBD_ROOT/waymo
+    scene_glob: '*.tfrecord'  # Prepared directories, not raw TFRecord files.
+    sample_from: all
+    kwargs: {split: test, seed: 42, full_video: true}
+  kitti_depth_selection:
+    # This local folder is named vkitti but contains KITTI's gathered layout.
+    target: eval.benchmark.data.KITTI
+    root: $RGBD_ROOT/vkitti/depth_selection/val_selection_cropped
+    sample_from: all
+    kwargs: {split: test, seed: 42, full_video: true}

@@ -1,0 +1,5 @@
+{
+  "entrypoint": "index.html",
+  "offline": true,
+  "external_dependencies": []
+}

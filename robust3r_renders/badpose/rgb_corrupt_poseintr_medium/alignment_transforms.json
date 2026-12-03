@@ -1,0 +1,248 @@
+{
+  "anchor": {
+    "path": "/workspace/data/robust3r_results/Blind3r_eval_interleaved_revisit2/ply_clouds/scannet/rgb_only/sample7_0.ply",
+    "role": "alignment_and_framing_reference",
+    "final_object_matrix_world": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        3.422854177870249e-08,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        3.422854177870249e-08,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "Robust3R": {
+    "path": "/workspace/data/robust3r_results/Blind3r_eval_interleaved_revisit2/ply_clouds/scannet/rgb_corrupt_poseintr_medium/sample7_0.ply",
+    "alignment_to_anchor": "similarity",
+    "icp_transform_world": [
+      [
+        0.9919315685039658,
+        0.02373688982817592,
+        -0.003917692527854844,
+        -0.06429048633287672
+      ],
+      [
+        -0.02375613110944469,
+        0.9919267367069051,
+        -0.004901029370866892,
+        0.005926693437935314
+      ],
+      [
+        0.003799274689802222,
+        0.0049933871738876935,
+        0.9922034350094526,
+        -0.011783751663613711
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "final_object_matrix_world": [
+      [
+        0.9919315576553345,
+        0.0039176964201033115,
+        0.02373688854277134,
+        -0.06429048627614975
+      ],
+      [
+        -0.023756129667162895,
+        0.004901180509477854,
+        0.9919267296791077,
+        0.005926693323999643
+      ],
+      [
+        0.003799275029450655,
+        -0.9922034740447998,
+        0.0049935379065573215,
+        -0.011783751659095287
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "transform_source": "estimated",
+    "icp_stats": {
+      "rmse": 0.018174118554609636,
+      "correspondences": 24000.0,
+      "iterations": 38.0,
+      "scale": 0.9922232736880314
+    },
+    "color_attribute": "Col"
+  },
+  "Pow3R": {
+    "path": "/workspace/data/robust3r_results/Pow3R_eval_interleaved/ply_clouds/scannet/rgb_corrupt_poseintr_medium/sample7_0.ply",
+    "alignment_to_anchor": "similarity",
+    "icp_transform_world": [
+      [
+        3.3871243881637265,
+        0.24032477203658426,
+        0.18294265767706816,
+        -0.12472269952806206
+      ],
+      [
+        -0.23500344738364773,
+        3.390857124820706,
+        -0.1034261655304333,
+        -0.04530863995737304
+      ],
+      [
+        -0.18972978619655864,
+        0.09037475280235889,
+        3.394064030809024,
+        -0.16190888645266713
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "final_object_matrix_world": [
+      [
+        3.387124538421631,
+        -0.18294258415699005,
+        0.24032479524612427,
+        -0.12472269684076309
+      ],
+      [
+        -0.23500339686870575,
+        0.10342714935541153,
+        3.390857219696045,
+        -0.045308638364076614
+      ],
+      [
+        -0.18972977995872498,
+        -3.394063949584961,
+        0.09037574380636215,
+        -0.16190887987613678
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "transform_source": "estimated",
+    "icp_stats": {
+      "rmse": 0.04470029147674313,
+      "correspondences": 23897.0,
+      "iterations": 40.0,
+      "scale": 3.4005640168868876
+    },
+    "color_attribute": "Col"
+  },
+  "MapAnything": {
+    "path": "/workspace/data/robust3r_results/MapAnything_eval_interleaved/ply_clouds/scannet/rgb_corrupt_poseintr_medium/sample7_0.ply",
+    "alignment_to_anchor": "similarity",
+    "icp_transform_world": [
+      [
+        0.852687232546063,
+        0.030191656365057648,
+        -0.00585366117283394,
+        0.07749689691467747
+      ],
+      [
+        -0.03031555621668471,
+        0.8524897309130033,
+        -0.019066823264658125,
+        0.21560320360775134
+      ],
+      [
+        0.005173829767695961,
+        0.019262413765334024,
+        0.8530085045951918,
+        0.014604253333695125
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "final_object_matrix_world": [
+      [
+        0.8526872396469116,
+        0.00585365854203701,
+        0.030191658064723015,
+        0.07749689370393753
+      ],
+      [
+        -0.03031555935740471,
+        0.019066771492362022,
+        0.852489709854126,
+        0.21560320258140564
+      ],
+      [
+        0.005173829384148121,
+        -0.8530085682868958,
+        0.01926236040890217,
+        0.014604253694415092
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "transform_source": "estimated",
+    "icp_stats": {
+      "rmse": 0.03122859503257046,
+      "correspondences": 24000.0,
+      "iterations": 40.0,
+      "scale": 0.8532416527633054
+    },
+    "color_attribute": "Col"
+  },
+  "render_settings": {
+    "method_order": [
+      "Robust3R",
+      "Pow3R",
+      "MapAnything"
+    ],
+    "anchor_path": "/workspace/data/robust3r_results/Blind3r_eval_interleaved_revisit2/ply_clouds/scannet/rgb_only/sample7_0.ply",
+    "point_radius": 0.01062102873579907,
+    "camera_center": [
+      0.6508500576019287,
+      1.722599983215332,
+      0.13585001230239868
+    ],
+    "camera_distance": 13.956696609519653,
+    "up_axis": "-y",
+    "manual_rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "alignment_mode": "similarity",
+    "icp_max_distance": 0.7080685853009991,
+    "icp_tolerance": 7.080685853009991e-06
+  }
+}

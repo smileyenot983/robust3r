@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robust3R · AAAI 2027</title>
+  <meta name="description" content="Robust3R keeps reconstructing when RGB drops out and valid depth is still available. Compare reconstructions with missing RGB or noisy geometric priors.">
+  <meta property="og:title" content="Robust3R · AAAI 2027">
+  <meta property="og:description" content="Feed-Forward 3D Reconstruction from Unreliable Multimodal Data">
+  <meta property="og:image" content="static/images/experiments/outage-teaser.webp">
+  <meta name="theme-color" content="#f8f9fa">
+  <link rel="icon" href="static/images/favicon.svg">
+  <link rel="stylesheet" href="static/css/index.css?v=97ec1f34b0c5">
+  <script src="static/js/experiments.js?v=b240ed2ab51e" defer></script>
+  <script src="static/js/comparison-explorer.js?v=cf0601b95a5b" data-cloud-manifest="static/data/comparisons/catalog.8f24496e7987.json" defer></script>
+  <script src="static/js/index.js?v=2f8045b86684" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap masthead">
+  <a href="#top" class="brand"><span class="mark" aria-hidden="true">⠿</span> Robust3R</a>
+  <nav aria-label="Page sections"><a href="#results">Results</a><a href="#method">Method</a><a href="#gallery">Scaling</a><a href="#bibtex">Cite</a></nav>
+</header>
+<main id="main">
+  <section class="wrap hero" id="overview" aria-labelledby="paper-title">
+    <div class="hero-copy">
+      <h1 id="paper-title"><span class="wordmark">Robust<span>3R</span></span><span class="paper-title">Feed-Forward 3D Reconstruction from Unreliable Multimodal Data</span></h1>
+      <div class="authors" aria-label="Authors">
+        <a href="https://openreview.net/profile?id=~Ramil_Khafizov1">Ramil Khafizov<sup>1</sup></a>,
+        <a href="https://openreview.net/profile?id=~Artem_Komarichev2">Artem Komarichev<sup>1</sup></a>,
+        <a href="https://rakhimovv.github.io/">Ruslan Rakhimov<sup>2</sup></a>,
+        <a href="https://openreview.net/profile?id=~Matvey_Zaitsev1">Matvey Zaitsev<sup>1</sup></a>,
+        <a href="https://peterwonka.net/">Peter Wonka<sup>3</sup></a>,
+        <a href="https://scholar.google.com/citations?user=pCRdcOwAAAAJ">Evgeny Burnaev<sup>1,4</sup></a>
+      </div>
+      <div class="affiliations" aria-label="Author affiliations">
+        <span><sup>1</sup> Applied AI Institute</span>
+        <span><sup>2</sup> T-Tech</span>
+        <span><sup>3</sup> KAUST</span>
+        <span><sup>4</sup> AXXX</span>
+      </div>
+      <p class="venue">AAAI 2027</p>
+      <div class="resources">
+        <a class="button primary" href="static/documents/robust3r_paper.pdf"><svg class="resource-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span>Paper</span></a>
+        <button class="button" type="button" disabled><svg class="resource-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg><span>Code</span><small>Coming soon</small></button>
+        <button class="button" type="button" disabled><svg class="resource-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg><span>Weights</span><small>Coming soon</small></button>
+        <button class="button" type="button" disabled><svg class="resource-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v18h17M8 16v-4m5 4V8m5 8V5"/></svg><span>Benchmark</span><small>Coming soon</small></button>
+      </div>
+    </div>
+    <div class="hero-summary">
+      <p class="hero-claim"><strong>TLDR:</strong> Robust3R enables causal 3D reconstruction from missing RGB and unreliable geometric priors.</p>
+    </div>
+    <figure class="hero-teaser">
+      <video id="showcase-teaser" controls autoplay loop muted playsinline preload="metadata" width="1600" height="1000" poster="static/images/experiments/outage-teaser.webp" src="static/media/outage-teaser.mp4" aria-label="A ScanNet office reconstruction builds while RGB is withheld on views 11 through 30 and depth remains available. A camera orbit shows its final map, followed by two separately labeled ScanNet outage reconstructions." aria-describedby="showcase-caption"></video>
+      <figcaption id="showcase-caption">Reconstructing through an RGB outage. In the ScanNet office, RGB disappears for views 11–30 while depth stays available. The final map is followed by two more outage reconstructions: a bedroom and a living room. Gray geometry has no observed RGB.</figcaption>
+    </figure>
+      <div id="final-showcase" class="final-showcase">
+        <button class="button" data-load type="button" disabled>Explore the final office reconstruction in 3D</button><p role="status" aria-live="polite"></p>
+        <div data-interactive hidden>
+          <canvas tabindex="0" aria-label="Completed ScanNet office point cloud from the RGB-outage run. Drag or use arrow keys to rotate; scroll to zoom; Home resets the view."></canvas>
+          <div class="toolbar"><div class="view-presets" role="group" aria-label="Final reconstruction viewpoint"><button class="play" type="button" data-angle="0">Front</button><button class="play" type="button" data-angle="-0.55">Left</button><button class="play" type="button" data-angle="0.55">Right</button></div><button class="play" type="button" data-reset-view>Reset view</button></div>
+          <div class="camera-controls"><label><input type="checkbox" data-show-cameras checked> Show cameras and trajectory</label><label>Camera view <input type="range" data-camera-frame min="1" max="40" value="40" aria-label="Selected camera view"></label><output data-camera-label aria-live="polite"></output></div>
+          <p class="viewer-help">Orange: predicted camera trajectory · Cyan: selected camera position and orientation. The slider changes the camera marker; the final reconstruction stays fixed. Camera glyphs are schematic; positions and orientations are predicted.</p>
+          <p class="viewer-help">Drag or use arrow keys to rotate · Scroll to zoom · Shift-drag to pan. Interactive preview is subsampled from the office's final outage-run map.</p>
+        </div>
+      </div>
+
+  </section>
+
+  <div id="results">
+  <section class="wrap section" id="sensor-failures" aria-labelledby="sensor-failures-title">
+    <div class="section-head">
+      <h2 id="sensor-failures-title">Reconstruction with noisy priors</h2>
+    </div>
+    <div class="experiment">
+      <div class="experiment-tabs" role="group" aria-label="Prior corruption">
+        <button type="button" data-task="depth" aria-pressed="true">Noisy depth</button>
+        <button type="button" data-task="camera" aria-pressed="false">Noisy cameras</button>
+      </div>
+      <div class="toolbar">
+        <div class="choice-control"><span>Scene</span><div id="scene" class="choice-switch" role="group" aria-label="Noisy-prior scene">
+          <button type="button" class="play" data-value="0" aria-pressed="true" aria-controls="comparison">Table</button>
+          <button type="button" class="play" data-value="1" aria-pressed="false" aria-controls="comparison">Room</button>
+        </div></div>
+        <div class="choice-control"><span>Input condition</span><div id="condition" class="choice-switch" role="group" aria-label="Noisy-prior input condition">
+          <button type="button" class="play" data-value="0" aria-pressed="true" aria-controls="comparison">Noisy prior</button>
+          <button type="button" class="play" data-value="1" aria-pressed="false" aria-controls="comparison">RGB only</button>
+        </div></div>
+        <div class="comparison-controls">
+          <div class="comparison-modes" role="group" aria-label="Noisy-prior comparison display">
+            <button type="button" class="play" data-comparison-mode="video" aria-pressed="true" aria-controls="comparison">Video</button>
+            <button type="button" class="play" data-comparison-mode="cloud" aria-pressed="false" aria-controls="comparison" disabled>Explore 3D</button>
+          </div>
+          <button type="button" class="play" data-reset-cloud aria-controls="comparison" hidden>Reset view</button>
+          <div class="playback-controls" hidden>
+            <button type="button" class="play" data-play="comparison" aria-controls="comparison">Play</button>
+            <button type="button" class="play" data-restart="comparison" aria-controls="comparison">Restart</button>
+          </div>
+        </div>
+      </div>
+      <p class="cloud-status" data-cloud-status role="status" aria-live="polite" hidden></p>
+      <div class="triptych" id="comparison">
+        <figure><figcaption class="method-robust"><strong>Robust3R</strong></figcaption><video aria-label="Robust3R reconstruction" muted loop playsinline controls preload="none" poster="static/images/frames/robust3r_renders/baddepth/rgb_corrupt_depth_strong/01_Robust3R.webp?v=light-v3" src="robust3r_renders/baddepth/rgb_corrupt_depth_strong/01_Robust3R.mp4?v=light-v3"></video></figure>
+        <figure><figcaption class="method-pow">Pow3R</figcaption><video aria-label="Pow3R reconstruction" muted loop playsinline controls preload="none" poster="static/images/frames/robust3r_renders/baddepth/rgb_corrupt_depth_strong/02_Pow3R.webp?v=light-v3" src="robust3r_renders/baddepth/rgb_corrupt_depth_strong/02_Pow3R.mp4?v=light-v3"></video></figure>
+        <figure><figcaption class="method-map">MapAnything</figcaption><video aria-label="MapAnything reconstruction" muted loop playsinline controls preload="none" poster="static/images/frames/robust3r_renders/baddepth/rgb_corrupt_depth_strong/03_MapAnything.webp?v=light-v3" src="robust3r_renders/baddepth/rgb_corrupt_depth_strong/03_MapAnything.mp4?v=light-v3"></video></figure>
+      </div>
+      <p class="cloud-help" data-cloud-help id="comparison-cloud-help" hidden>Views are linked across methods. Drag to rotate · Scroll or pinch to zoom · Shift-drag to pan · Arrow keys to rotate · Home to reset. Interactive previews use subsampled points from the same aligned predictions as the videos.</p>
+    </div>
+
+  </section>
+
+  <section class="wrap section" id="rgb-outage" aria-labelledby="rgb-outage-title">
+    <div class="section-head">
+      <div><h2 id="rgb-outage-title">Reconstruction through an RGB outage</h2></div>
+    </div>
+
+    <div class="room-compare" id="same-room">
+      <div class="toolbar room-toolbar">
+        <div class="choice-control"><span>Scene</span><div id="room-scene" class="choice-switch" role="group" aria-label="RGB-outage scene">
+          <button type="button" class="play" data-value="scene0709_00" aria-pressed="true" aria-controls="outage-comparison" disabled>Kitchen</button>
+          <button type="button" class="play" data-value="scene0717_00" aria-pressed="false" aria-controls="outage-comparison" disabled>Bedroom</button>
+        </div></div>
+        <div class="choice-control"><span>Input condition</span><div id="room-condition" class="choice-switch" role="group" aria-label="RGB-outage input condition" aria-describedby="room-inputs">
+          <button type="button" class="play" data-value="full" aria-pressed="false" aria-controls="outage-comparison" disabled>Full RGB-D</button>
+          <button type="button" class="play" data-value="outage" aria-pressed="true" aria-controls="outage-comparison" disabled>Middle 50% of RGB missing</button>
+        </div></div>
+        <div class="comparison-controls">
+          <div class="comparison-modes" role="group" aria-label="RGB-outage comparison display">
+            <button type="button" class="play" data-comparison-mode="video" aria-pressed="true" aria-controls="outage-comparison">Video</button>
+            <button type="button" class="play" data-comparison-mode="cloud" aria-pressed="false" aria-controls="outage-comparison" disabled>Explore 3D</button>
+          </div>
+          <button type="button" class="play" data-reset-cloud aria-controls="outage-comparison" hidden>Reset view</button>
+          <div class="playback-controls" id="room-playback" hidden>
+            <button type="button" class="play" data-play="outage-comparison" aria-controls="outage-comparison">Play</button>
+            <button type="button" class="play" data-restart="outage-comparison" aria-controls="outage-comparison">Restart</button>
+          </div>
+        </div>
+        <p id="room-inputs">Depth available throughout · Camera priors withheld</p>
+      </div>
+      <p class="cloud-status" data-cloud-status role="status" aria-live="polite" hidden></p>
+      <div class="triptych" id="outage-comparison" data-scene="scene0709_00">
+        <figure>
+          <figcaption class="method-robust"><strong>Robust3R</strong></figcaption>
+          <video aria-label="Robust3R kitchen reconstruction with RGB outage" muted loop playsinline controls preload="none" poster="static/images/frames/robust3r_renders/norgb/scene0709_00/midskip/01_Robust3R.webp" src="robust3r_renders/norgb/scene0709_00/midskip/01_Robust3R.mp4"></video>
+        </figure>
+        <figure>
+          <figcaption class="method-pow"><strong>Pow3R</strong></figcaption>
+          <video aria-label="Pow3R kitchen reconstruction with RGB outage" muted loop playsinline controls preload="none" poster="static/images/frames/robust3r_renders/norgb/scene0709_00/midskip/02_Pow3R.webp" src="robust3r_renders/norgb/scene0709_00/midskip/02_Pow3R.mp4"></video>
+        </figure>
+        <figure>
+          <figcaption class="method-map"><strong>MapAnything</strong></figcaption>
+          <video aria-label="MapAnything kitchen reconstruction with RGB outage" muted loop playsinline controls preload="none" poster="static/images/frames/robust3r_renders/norgb/scene0709_00/midskip/03_MapAnything.webp" src="robust3r_renders/norgb/scene0709_00/midskip/03_MapAnything.mp4"></video>
+        </figure>
+      </div>
+      <p class="cloud-help" data-cloud-help id="outage-comparison-cloud-help" hidden>Views are linked across methods. Drag to rotate · Scroll or pinch to zoom · Shift-drag to pan · Arrow keys to rotate · Home to reset. Interactive previews use subsampled points from the same aligned predictions as the videos.</p>
+      <p class="orbit-note">The final point clouds are aligned for viewing.</p>
+    </div>
+  </section>
+
+  </div>
+
+  <section class="wrap section" id="method" aria-labelledby="method-title">
+    <div class="section-head">
+      <div><h2 id="method-title">Method Overview</h2></div>
+      <p>When RGB drops out, the depth encoder takes over and the recurrent decoder keeps updating the same scene state. Each frame produces pointmaps, confidence, and camera pose.</p>
+    </div>
+
+    <div class="method-overview">
+      <figure class="method-figure">
+        <h3>Architecture</h3>
+        <img src="static/images/architecture_simple.svg" width="1560" height="590" loading="lazy" alt="Robust3R architecture: RGB or depth observations interact with scene state, then condition prior features that are added back into the observation stream. Inputs illustrate RGB dropout, noisy and missing depth, and an inconsistent camera prior.">
+        <figcaption>Each frame uses RGB when available, with valid depth as fallback; the same depth also supplies optional geometric guidance. State-conditioned observation features refine prior features before residual injection into the observation stream. This exchange is interleaved after each of the first four decoder blocks, while a fixed-size scene state persists across frames. Input failures are schematic illustrations.</figcaption>
+      </figure>
+    </div>
+    <details class="method-evidence">
+      <summary>Component ablations and experimental setup</summary>
+      <p>Linear fusion keeps the prior embeddings and four residual injections but removes prior transformers and feedback. No feedback keeps the prior transformers and injects their final features. Full Robust3R interleaves state-conditioned feedback and prior refinement, achieving the lowest reconstruction error in every setting below.</p>
+      <div class="table-scroll"><table>
+        <caption>Prior integration ablation · Chamfer distance (m, lower is better)</caption>
+        <thead>
+          <tr><th scope="col" rowspan="2">Variant</th><th scope="colgroup" colspan="2">7Scenes</th><th scope="colgroup" colspan="2">NeuralRGBD subset</th></tr>
+          <tr><th scope="col">Clean</th><th scope="col">Strong</th><th scope="col">Clean</th><th scope="col">Strong</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Linear fusion</th><td>0.031</td><td>0.033</td><td>0.038</td><td>0.039</td></tr>
+          <tr><th scope="row">No feedback</th><td>0.026</td><td>0.027</td><td>0.036</td><td>0.034</td></tr>
+          <tr class="row-ours"><th scope="row"><span class="method-label method-robust">Full Robust3R</span></th><td><b>0.020</b></td><td><b>0.021</b></td><td><b>0.030</b></td><td><b>0.028</b></td></tr>
+        </tbody>
+      </table></div>
+      <p>These controlled 224px models share the same initialization, training data, augmentation, optimizer, and 50-epoch budget; they are separate from the main 512px model. RGB stays clean and all geometric priors are provided. Strong corruption jointly affects depth, poses, and intrinsics. <a href="static/documents/robust3r_paper.pdf">Paper ablations</a></p>
+      <figure class="memory-scaling" id="gallery" aria-labelledby="gallery-title">
+        <h3 id="gallery-title">Memory scaling</h3>
+        <img src="static/images/charts/memory-scaling.svg" width="1689" height="1270" loading="lazy" alt="7Scenes peak reserved GPU memory: Robust3R and CUT3R remain nearly constant through 500 views, while MapAnything and Pow3R use increasing memory and eventually run out of memory.">
+        <figcaption>Peak reserved GPU memory. OOM indicates out-of-memory termination.</figcaption>
+      </figure>
+    </details>
+  </section>
+
+  <section class="bench-band" id="quantitative" aria-labelledby="bench-title"><div class="wrap">
+    <div class="section-head"><h2 id="bench-title">Robustness benchmarks</h2>
+      <p>Chamfer distance ↓ — lower is better.</p></div>
+    <div class="bench-grid">
+      <article><h3>NeuralRGBD · Depth and camera corruption · 25 views</h3>
+        <div class="benchmark-result">
+        <div class="table-scroll"><table><caption class="sr">Chamfer distance on NeuralRGBD under joint depth and camera corruption</caption><thead><tr><th scope="col">Method</th><th scope="col">Clean</th><th scope="col">Mild</th><th scope="col">Medium</th><th scope="col">Strong</th></tr></thead>
+          <tbody><tr class="row-ours"><th scope="row"><span class="method-label method-robust">Robust3R</span></th><td>0.022</td><td>0.022</td><td><b>0.023</b></td><td><b>0.023</b></td></tr><tr><th scope="row"><span class="method-label method-map">MapAnything</span></th><td>0.024</td><td>0.026</td><td>0.050</td><td>0.104</td></tr><tr><th scope="row"><span class="method-label method-pow">Pow3R</span></th><td><b>0.017</b></td><td><b>0.017</b></td><td>0.026</td><td>0.155</td></tr></tbody></table></div>
+          <figure class="benchmark-chart"><img src="static/images/charts/neuralrgbd-prior-corruption.svg" width="540" height="335" loading="lazy" alt="Chamfer distance versus increasing prior corruption: Robust3R remains nearly flat while MapAnything and Pow3R errors increase."></figure>
+        </div>
+      </article>
+      <article><h3>ScanNet · RGB dropout</h3>
+        <div class="benchmark-result">
+        <div class="table-scroll"><table><caption class="sr">Chamfer distance on ScanNet under RGB dropout</caption><thead><tr><th scope="col">Method</th><th scope="col">Full RGB&#8209;D</th><th scope="col">2 on / 2 off</th><th scope="col">Middle 50%</th></tr></thead>
+          <tbody><tr class="row-ours"><th scope="row"><span class="method-label method-robust">Robust3R</span></th><td>0.1302</td><td><b>0.2745</b></td><td><b>0.3670</b></td></tr><tr><th scope="row"><span class="method-label method-map">MapAnything</span></th><td><b>0.1177</b></td><td>0.4932</td><td>0.8378</td></tr><tr><th scope="row"><span class="method-label method-pow">Pow3R</span></th><td>0.1240</td><td>1.4396</td><td>3.6584</td></tr></tbody></table></div>
+          <figure class="benchmark-chart"><img src="static/images/charts/scannet-rgb-dropout.svg" width="540" height="335" loading="lazy" alt="Grouped bars comparing Chamfer distance across Full RGB-D, alternating RGB dropout, and a middle RGB outage."></figure>
+        </div>
+      </article>
+    </div>
+  </div></section>
+
+
+  <section class="citation" id="bibtex" aria-labelledby="citation-title"><div class="wrap citation-inner">
+    <div class="section-head"><p class="kicker">AAAI 2027</p><h2 id="citation-title">Cite <span>Robust3R</span></h2></div>
+    <div class="citation-card">
+      <div class="citation-toolbar"><span class="citation-format">BibTeX</span><div class="citation-actions"><span id="copy-status" role="status"></span><button class="button" id="copy" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy BibTeX</button></div></div>
+      <pre tabindex="0" aria-label="Robust3R BibTeX citation"><code id="citation-text"><span class="bib-entry">@inproceedings</span>{khafizov2027robust3r,
+  <span class="bib-field">title</span> = {{Robust3R}: Feed-Forward {3D} Reconstruction
+           from Unreliable Multimodal Data},
+  <span class="bib-field">author</span> = {Khafizov, Ramil and Komarichev, Artem and
+            Rakhimov, Ruslan and Zaitsev, Matvey and
+            Wonka, Peter and Burnaev, Evgeny},
+  <span class="bib-field">booktitle</span> = {Proceedings of the AAAI Conference
+               on Artificial Intelligence},
+  <span class="bib-field">year</span> = {2027}
+}</code></pre>
+    </div>
+  </div></section>
+</main>
+<footer class="wrap"><a class="brand" href="#top">Robust3R</a><a href="#top">Back to top</a></footer>
+</body>
+</html>

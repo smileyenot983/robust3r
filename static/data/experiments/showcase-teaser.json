@@ -1,0 +1,329 @@
+{
+  "scene": "7Scenes office / seq-01",
+  "frames": [
+    {
+      "selected_frame": 1,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000000.color.png",
+      "rgb_available": true,
+      "points": 47850,
+      "depth_abs_rel": 0.09167374670505524
+    },
+    {
+      "selected_frame": 2,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000025.color.png",
+      "rgb_available": true,
+      "points": 48328,
+      "depth_abs_rel": 0.09559203684329987
+    },
+    {
+      "selected_frame": 3,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000051.color.png",
+      "rgb_available": true,
+      "points": 48509,
+      "depth_abs_rel": 0.09142855554819107
+    },
+    {
+      "selected_frame": 4,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000076.color.png",
+      "rgb_available": true,
+      "points": 48667,
+      "depth_abs_rel": 0.04601874202489853
+    },
+    {
+      "selected_frame": 5,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000102.color.png",
+      "rgb_available": true,
+      "points": 48828,
+      "depth_abs_rel": 0.03111259825527668
+    },
+    {
+      "selected_frame": 6,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000128.color.png",
+      "rgb_available": true,
+      "points": 48869,
+      "depth_abs_rel": 0.03151773288846016
+    },
+    {
+      "selected_frame": 7,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000153.color.png",
+      "rgb_available": true,
+      "points": 48846,
+      "depth_abs_rel": 0.025359785184264183
+    },
+    {
+      "selected_frame": 8,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000179.color.png",
+      "rgb_available": true,
+      "points": 48780,
+      "depth_abs_rel": 0.026974227279424667
+    },
+    {
+      "selected_frame": 9,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000204.color.png",
+      "rgb_available": true,
+      "points": 48459,
+      "depth_abs_rel": 0.02655237540602684
+    },
+    {
+      "selected_frame": 10,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000230.color.png",
+      "rgb_available": true,
+      "points": 47297,
+      "depth_abs_rel": 0.025465065613389015
+    },
+    {
+      "selected_frame": 11,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000256.color.png",
+      "rgb_available": true,
+      "points": 46725,
+      "depth_abs_rel": 0.029685910791158676
+    },
+    {
+      "selected_frame": 12,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000281.color.png",
+      "rgb_available": true,
+      "points": 48603,
+      "depth_abs_rel": 0.028773318976163864
+    },
+    {
+      "selected_frame": 13,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000307.color.png",
+      "rgb_available": true,
+      "points": 48733,
+      "depth_abs_rel": 0.021557599306106567
+    },
+    {
+      "selected_frame": 14,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000333.color.png",
+      "rgb_available": true,
+      "points": 48848,
+      "depth_abs_rel": 0.020772164687514305
+    },
+    {
+      "selected_frame": 15,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000358.color.png",
+      "rgb_available": true,
+      "points": 47465,
+      "depth_abs_rel": 0.023938387632369995
+    },
+    {
+      "selected_frame": 16,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000384.color.png",
+      "rgb_available": true,
+      "points": 47955,
+      "depth_abs_rel": 0.02104783058166504
+    },
+    {
+      "selected_frame": 17,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000409.color.png",
+      "rgb_available": true,
+      "points": 48359,
+      "depth_abs_rel": 0.01185853686183691
+    },
+    {
+      "selected_frame": 18,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000435.color.png",
+      "rgb_available": true,
+      "points": 48031,
+      "depth_abs_rel": 0.01462187897413969
+    },
+    {
+      "selected_frame": 19,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000461.color.png",
+      "rgb_available": true,
+      "points": 48085,
+      "depth_abs_rel": 0.022240865975618362
+    },
+    {
+      "selected_frame": 20,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000486.color.png",
+      "rgb_available": true,
+      "points": 48457,
+      "depth_abs_rel": 0.02067723497748375
+    },
+    {
+      "selected_frame": 21,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000512.color.png",
+      "rgb_available": true,
+      "points": 48389,
+      "depth_abs_rel": 0.04935331642627716
+    },
+    {
+      "selected_frame": 22,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000537.color.png",
+      "rgb_available": true,
+      "points": 48653,
+      "depth_abs_rel": 0.05982344225049019
+    },
+    {
+      "selected_frame": 23,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000563.color.png",
+      "rgb_available": true,
+      "points": 48377,
+      "depth_abs_rel": 0.02483079768717289
+    },
+    {
+      "selected_frame": 24,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000589.color.png",
+      "rgb_available": true,
+      "points": 48483,
+      "depth_abs_rel": 0.05550701543688774
+    },
+    {
+      "selected_frame": 25,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000614.color.png",
+      "rgb_available": true,
+      "points": 48803,
+      "depth_abs_rel": 0.09155432134866714
+    },
+    {
+      "selected_frame": 26,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000640.color.png",
+      "rgb_available": true,
+      "points": 48247,
+      "depth_abs_rel": 0.04309968650341034
+    },
+    {
+      "selected_frame": 27,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000666.color.png",
+      "rgb_available": true,
+      "points": 48709,
+      "depth_abs_rel": 0.03170446306467056
+    },
+    {
+      "selected_frame": 28,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000691.color.png",
+      "rgb_available": true,
+      "points": 48278,
+      "depth_abs_rel": 0.023802360519766808
+    },
+    {
+      "selected_frame": 29,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000717.color.png",
+      "rgb_available": true,
+      "points": 48779,
+      "depth_abs_rel": 0.023520415648818016
+    },
+    {
+      "selected_frame": 30,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000742.color.png",
+      "rgb_available": true,
+      "points": 48598,
+      "depth_abs_rel": 0.024621089920401573
+    },
+    {
+      "selected_frame": 31,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000768.color.png",
+      "rgb_available": true,
+      "points": 48076,
+      "depth_abs_rel": 0.019890928640961647
+    },
+    {
+      "selected_frame": 32,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000794.color.png",
+      "rgb_available": true,
+      "points": 48302,
+      "depth_abs_rel": 0.027968669310212135
+    },
+    {
+      "selected_frame": 33,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000819.color.png",
+      "rgb_available": true,
+      "points": 47758,
+      "depth_abs_rel": 0.024515246972441673
+    },
+    {
+      "selected_frame": 34,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000845.color.png",
+      "rgb_available": true,
+      "points": 44742,
+      "depth_abs_rel": 0.023566722869873047
+    },
+    {
+      "selected_frame": 35,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000870.color.png",
+      "rgb_available": true,
+      "points": 45548,
+      "depth_abs_rel": 0.0251010712236166
+    },
+    {
+      "selected_frame": 36,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000896.color.png",
+      "rgb_available": true,
+      "points": 45217,
+      "depth_abs_rel": 0.041005685925483704
+    },
+    {
+      "selected_frame": 37,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000922.color.png",
+      "rgb_available": true,
+      "points": 48123,
+      "depth_abs_rel": 0.022371044382452965
+    },
+    {
+      "selected_frame": 38,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000947.color.png",
+      "rgb_available": true,
+      "points": 48299,
+      "depth_abs_rel": 0.02829458750784397
+    },
+    {
+      "selected_frame": 39,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000973.color.png",
+      "rgb_available": true,
+      "points": 48154,
+      "depth_abs_rel": 0.021327586844563484
+    },
+    {
+      "selected_frame": 40,
+      "source": "/workspace/data1/eval_cuter/seven_scenes/office/seq-01/frame-000999.color.png",
+      "rgb_available": true,
+      "points": 46845,
+      "depth_abs_rel": 0.023849770426750183
+    }
+  ],
+  "selected_frames": 40,
+  "outage_frames": [],
+  "size": 512,
+  "precision": "tf32",
+  "settings": {
+    "model_update_type": "cut3r",
+    "afg_tau": 1.0,
+    "afg_pose_tau": 1.0,
+    "fast_inference": true,
+    "fully_recurrent": true,
+    "revisit": 1
+  },
+  "selection": "40 evenly spaced views across the recorded sequence (first 300 prepared views for DL3DV); scene selection is for visual quality, not benchmark ranking.",
+  "camera_priors": false,
+  "depth_available": true,
+  "gravity_in_first_camera": null,
+  "checkpoint": "weights/checkpoint_v64_bcore1.pth",
+  "checkpoint_sha256": "dc5a7704ddb01328f247c93879f4a34973540b7a362220325447fb407741cb22",
+  "script_sha256": "274c169357d4ad8f4e83eae30488f3796abf5d87f2eb51a0f4ed9a77739e51d2",
+  "inference_seconds": 5.173753069713712,
+  "run_name": "office_clean",
+  "purpose": "Clean RGB-D visual showcase, selected for clarity. This clip does not demonstrate RGB dropout.",
+  "display": {
+    "point_radius_px": 2,
+    "confidence_threshold": 2.5,
+    "voxel_size_m": 0.008,
+    "voxel_representative": "Highest-confidence observed-RGB prediction in each voxel; positions are retained predictions, not fitted or completed geometry.",
+    "colors": "Colors from RGB observations received by the model.",
+    "mesh_completion": false,
+    "orbit_start_seconds": 6.666666666666667,
+    "orbit_duration_seconds": 8,
+    "video_frames": 188,
+    "fps": 12,
+    "geometry_during_orbit": "Exactly the same completed point cloud throughout; only the camera changes.",
+    "yaw_range_degrees": [
+      -32,
+      32
+    ],
+    "additional_elevation_degrees": [
+      0,
+      10
+    ],
+    "render_script_sha256": "e83c7eef36be49068977db24afc956571bb2d4c5c692bc46b91dee8527418633"
+  }
+}

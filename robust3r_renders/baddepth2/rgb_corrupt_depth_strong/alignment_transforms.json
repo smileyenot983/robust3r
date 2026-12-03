@@ -1,0 +1,251 @@
+{
+  "anchor": {
+    "path": "/mnt/data/r.khafizov/robust3r_results/Blind3r_eval_interleaved_revisit2/ply_clouds/scannet/rgb_only/sample11_0.ply",
+    "sha256": "cf865bddc12afd92000c1b10c806cae5247552640e7ab6fe17d4432d1dd85fe1",
+    "final_object_matrix_world": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "Robust3R": {
+    "path": "/mnt/data/r.khafizov/robust3r_results/Blind3r_eval_interleaved_revisit2/ply_clouds/scannet/rgb_corrupt_depth_strong/sample11_0.ply",
+    "sha256": "7b0aad10dc5f13e508d5c14e65efe2123cb2ddf71115867944095f51ae29d6d5",
+    "final_object_matrix_world": [
+      [
+        0.8341269348010598,
+        0.08790619553146573,
+        -0.15739651719105233,
+        0.29525972702954906
+      ],
+      [
+        -0.08568666489490587,
+        0.8488389339839845,
+        0.01997913435140581,
+        -0.0036882481367562195
+      ],
+      [
+        0.15861575677049755,
+        -0.0037243975925129865,
+        0.8385082448992387,
+        0.4272258637356033
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "icp_stats": {
+      "source_to_blind3r": [
+        [
+          0.8341269348010598,
+          0.08790619553146573,
+          -0.15739651719105233,
+          0.29525972702954906
+        ],
+        [
+          -0.08568666489490587,
+          0.8488389339839845,
+          0.01997913435140581,
+          -0.0036882481367562195
+        ],
+        [
+          0.15861575677049755,
+          -0.0037243975925129865,
+          0.8385082448992387,
+          0.4272258637356033
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "uniform_scale": 0.8533867272211971,
+      "symmetric_rmse": 0.0781658975453029,
+      "normalized_rmse": 0.045107204759896956,
+      "median_distance": 0.06814608541054437,
+      "overlap_fraction_at_fine_distance": 0.5915,
+      "registration_radius": 1.7328916292059207,
+      "coarse_distance": 0.34657832584118414,
+      "fine_distance": 0.08664458146029604,
+      "orientation_hypotheses": 24
+    }
+  },
+  "Pow3R": {
+    "path": "/mnt/data/r.khafizov/robust3r_results/Pow3R_eval_interleaved/ply_clouds/scannet/rgb_corrupt_depth_strong/sample11_0.ply",
+    "sha256": "a204c94c70c05fd16371df24fba6b0e0d1c525e41221d259fe5b1cd39b7669ea",
+    "final_object_matrix_world": [
+      [
+        -1.3082640559217962,
+        0.8148760570097345,
+        -1.4729234826534987,
+        1.423187473302498
+      ],
+      [
+        -0.6310799410505726,
+        1.491970790749304,
+        1.3859446892323284,
+        -0.25203513699326324
+      ],
+      [
+        1.560533460725355,
+        1.286499741671155,
+        -0.6743405272511732,
+        2.3642366799927923
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "icp_stats": {
+      "source_to_blind3r": [
+        [
+          -1.3082640559217962,
+          0.8148760570097345,
+          -1.4729234826534987,
+          1.423187473302498
+        ],
+        [
+          -0.6310799410505726,
+          1.491970790749304,
+          1.3859446892323284,
+          -0.25203513699326324
+        ],
+        [
+          1.560533460725355,
+          1.286499741671155,
+          -0.6743405272511732,
+          2.3642366799927923
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "uniform_scale": 2.131919654690766,
+      "symmetric_rmse": 0.19061031919758994,
+      "normalized_rmse": 0.10999552192708964,
+      "median_distance": 0.16138099899879357,
+      "overlap_fraction_at_fine_distance": 0.3675,
+      "registration_radius": 1.7328916292059207,
+      "coarse_distance": 0.34657832584118414,
+      "fine_distance": 0.08664458146029604,
+      "orientation_hypotheses": 24,
+      "alignment_validation": {
+        "selection": "Lowest normalized symmetric trimmed geometric RMSE; no geometry changed.",
+        "selected": "PCA hypotheses and ICP",
+        "candidates": {
+          "PCA hypotheses and ICP": 0.10999552192708964,
+          "Identity initialization and ICP": 0.13024645057465806,
+          "Same-scene RGB-only initialization and ICP": 0.16790423773069862
+        }
+      }
+    }
+  },
+  "MapAnything": {
+    "path": "/mnt/data/r.khafizov/robust3r_results/MapAnything_eval_interleaved/ply_clouds/scannet/rgb_corrupt_depth_strong/sample11_0.ply",
+    "sha256": "1286993b3bec701a20b361bb86408019faaa91eeea8fe75c289659f1e24aad0a",
+    "final_object_matrix_world": [
+      [
+        0.365300969652573,
+        -0.3458697199063209,
+        0.8973900996521639,
+        -1.0812689889414666
+      ],
+      [
+        0.3765831837808244,
+        0.934734906144843,
+        0.20696717966576722,
+        -0.8123575473115474
+      ],
+      [
+        -0.884940653261731,
+        0.2549989110118423,
+        0.45851417439200826,
+        1.9848863535727022
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "icp_stats": {
+      "source_to_blind3r": [
+        [
+          0.365300969652573,
+          -0.3458697199063209,
+          0.8973900996521639,
+          -1.0812689889414666
+        ],
+        [
+          0.3765831837808244,
+          0.934734906144843,
+          0.20696717966576722,
+          -0.8123575473115474
+        ],
+        [
+          -0.884940653261731,
+          0.2549989110118423,
+          0.45851417439200826,
+          1.9848863535727022
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "uniform_scale": 1.0287758028506067,
+      "symmetric_rmse": 0.2000985544657137,
+      "normalized_rmse": 0.11547089909910105,
+      "median_distance": 0.18319337351096696,
+      "overlap_fraction_at_fine_distance": 0.2455,
+      "registration_radius": 1.7328916292059207,
+      "coarse_distance": 0.34657832584118414,
+      "fine_distance": 0.08664458146029604,
+      "orientation_hypotheses": 24,
+      "alignment_validation": {
+        "selection": "Lowest normalized symmetric trimmed geometric RMSE; no geometry changed.",
+        "selected": "PCA hypotheses and ICP",
+        "candidates": {
+          "PCA hypotheses and ICP": 0.11547089909910105,
+          "Identity initialization and ICP": 0.13840024238003487,
+          "Same-scene RGB-only initialization and ICP": 0.13888456187312392
+        }
+      }
+    }
+  }
+}
