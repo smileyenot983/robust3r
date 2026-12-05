@@ -37,6 +37,13 @@ Run commands from the repository root. Docker Compose uses
 The published checkpoint is `checkpoint_v64_afgimg.pth`. Inference, evaluation,
 and profiling default to image AFG + TTT3R (`state_afg_img_ttt3r`).
 
+## TODO
+
+- [ ] Publish the complete data used for the benchmark on Hugging Face, including
+  inputs, ground truth, exact splits/frame manifests, and dataset license notices.
+- [ ] Verify that the current benchmark code runs the entire published suite
+  end to end, and document the download commands and experiment configurations.
+
 ## Citation
 
 If you use Robust3R in your research, please cite:
