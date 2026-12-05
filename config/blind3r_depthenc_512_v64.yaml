@@ -1,0 +1,246 @@
+model: "Blind3r(ARCroco3DStereoConfig(freeze='encoder', state_size=768, state_pe='2d', pos_embed='RoPE100',
+  rgb_head=False, pose_head=True, patch_embed_cls='ManyAR_PatchEmbed',  img_size=(512, 512), head_type='dpt', output_mode='pts3d+pose',
+  depth_mode=('exp', -inf, inf), conf_mode=('exp', 1, inf), pose_mode=('exp', -inf, inf),
+  enc_embed_dim=1024, enc_depth=24, enc_num_heads=16, dec_embed_dim=768, dec_depth=12,
+  dec_num_heads=12, landscape_only=False, fuse_layers=${fuse_layers}, prior_fusion_layers=${prior_fusion_layers}, fimg_window_size=${fimg_window_size}, fimg_window_detach=${fimg_window_detach}, fimg_anchor_size=${fimg_anchor_size},
+  fimg_fusion_mode='${fimg_fusion_mode}', fimg_fusion_layer=${fimg_fusion_layer}, fimg_memory_encoder_depth=${fimg_memory_encoder_depth},
+  predict_ray_dirs=${predict_ray_dirs}, fimg_plucker_cache_pe=${fimg_plucker_cache_pe},
+  fimg_plucker_include_frame_idx=${fimg_plucker_include_frame_idx}, model_update_type='${model_update_type}',
+  afg_tau=${afg_tau}, afg_pose_tau=${afg_pose_tau},
+  prior_fusion_mode='${prior_fusion_mode}', prior_feedback_mode='${prior_feedback_mode}',
+  prior_feedback_detach_img=${prior_feedback_detach_img}, prior_control_scale=${prior_control_scale},
+  prior_embed_dim=${prior_embed_dim}, prior_num_heads=${prior_num_heads},
+  depth_prior_mode='${depth_prior_mode}', depth_encoder_enabled=${depth_encoder_enabled},
+  depth_enc_depth=${depth_enc_depth}, depth_encoder_input_mode='${depth_encoder_input_mode}',
+  freeze_depth_encoder=${freeze_depth_encoder}))"
+pretrained: checkpoints/blind3r_denc512_view16_bcore/checkpoint-last.pth
+load_only_encoder: False
+long_context: True
+fixed_length: False
+resume: null
+benchmark: True
+num_views : 64
+num_test_views : 32
+n_corres_train: 0
+n_corres_test: 0
+
+train_resolution_expr: "[(512, 384), (512, 336), (512, 288), (512, 256), (512, 208), (512, 144), (384, 512), (336, 512), (288, 512), (256, 512)]"
+allow_repeat: True
+
+modality_dropout_prob: 0.4
+structured_modality_prob: 0.225
+structured_modality_mode: benchmark_core
+
+prior_clean_prob: 0.6
+prior_mild_noise_prob: 0.18
+prior_strong_noise_prob: 0.1
+prior_wrong_prob: 0.02
+
+pose_drift_prob: 0.5
+pose_drift_mode: random_walk
+pose_drift_mild: [2.0, 0.05]
+pose_drift_strong: [5.0, 0.10]
+pose_drift_wrong: [10.0, 0.15]
+
+depth_scale_bias_enabled: True
+depth_scale_bias_mild: [0.95, 1.05]
+depth_scale_bias_strong: [0.80, 1.20]
+depth_scale_bias_wrong: [0.50, 1.50]
+
+depth_sparsify_prob: 0.3
+depth_sparsify_modes: ["random_points", "scanlines", "block_holes"]
+depth_sparsify_keep_ratio_min: 0.05
+depth_sparsify_keep_ratio_max: 0.50
+
+train_criterion: ConfLoss(Regr3DPoseBatchList(L21, norm_mode='?avg_dis'), alpha=0.2)
+test_criterion: Regr3DPose(L21, norm_mode='?avg_dis', gt_scale=True, sky_loss_value=0) + Regr3DPose_ScaleInv(L21, norm_mode='?avg_dis', gt_scale=True, sky_loss_value=0)
+
+train_common_args: >-
+  aug_crop=16, resolution=${train_resolution_expr}, transform=SeqColorJitter,
+  num_views=${num_views}, n_corres=${n_corres_train},
+  modality_dropout_prob=${modality_dropout_prob},
+  structured_modality_prob=${structured_modality_prob},
+  structured_modality_mode='${structured_modality_mode}',
+  prior_clean_prob=${prior_clean_prob},
+  prior_mild_noise_prob=${prior_mild_noise_prob},
+  prior_strong_noise_prob=${prior_strong_noise_prob},
+  prior_wrong_prob=${prior_wrong_prob},
+  pose_drift_prob=${pose_drift_prob},
+  pose_drift_mode='${pose_drift_mode}',
+  pose_drift_mild=${pose_drift_mild},
+  pose_drift_strong=${pose_drift_strong},
+  pose_drift_wrong=${pose_drift_wrong},
+  depth_scale_bias_enabled=${depth_scale_bias_enabled},
+  depth_scale_bias_mild=${depth_scale_bias_mild},
+  depth_scale_bias_strong=${depth_scale_bias_strong},
+  depth_scale_bias_wrong=${depth_scale_bias_wrong},
+  depth_sparsify_prob=${depth_sparsify_prob},
+  depth_sparsify_modes=${depth_sparsify_modes},
+  depth_sparsify_keep_ratio_min=${depth_sparsify_keep_ratio_min},
+  depth_sparsify_keep_ratio_max=${depth_sparsify_keep_ratio_max}
+
+waymo_train: >-
+  Waymo_Multi(allow_repeat=${allow_repeat}, split='train',
+  ROOT="/workspace/gpfs_khafizov/preprocessed_cloud_wint/",
+  ${train_common_args})
+co3d_train: >-
+  Co3d_Multi(allow_repeat=${allow_repeat}, split='train',
+  ROOT='/workspace/gpfs_khafizov/co3d_processed',
+  ignored_scenes_path='/workspace/cut3r/config/co3d_ignore_blind3r_64.txt',
+  ${train_common_args})
+scannetpp_train: >-
+  ScanNetpp_Multi(allow_repeat=${allow_repeat}, split='train',
+  ROOT='/workspace/gpfs_khafizov/scannetpp_processed',
+  ${train_common_args})
+arkit_train: >-
+  ARKitScenes_Multi(allow_repeat=${allow_repeat}, split='train',
+  ROOT='/workspace/gpfs_khafizov/arkitscenes_processed/',
+  ${train_common_args})
+arkit_high_train: >-
+  ARKitScenesHighRes_Multi(allow_repeat=${allow_repeat}, split='train',
+  ROOT="/workspace/gpfs_khafizov/arkitscenes_processed_highres",
+  ${train_common_args})
+dl3dv_train: >-
+  DL3DV_Multi(allow_repeat=${allow_repeat}, split='train',
+  ROOT="/workspace/gpfs_khafizov/dl3dv_loader/processed_dl3dv_ours",
+  ${train_common_args})
+wildrgbd_train: >-
+  WildRGBD_Multi(allow_repeat=${allow_repeat}, split='train',
+  ROOT="/workspace/gpfs_voinov/wildrgbd_processed",
+  ${train_common_args})
+scannet_train: >-
+  ScanNet_Multi(allow_repeat=${allow_repeat}, split='train',
+  ROOT="/workspace/gpfs_khafizov/scannet_processed",
+  ${train_common_args})
+megadepth_train: >-
+  MegaDepth_Multi(allow_repeat=${allow_repeat}, split="train",
+  ROOT="/workspace/gpfs_khafizov/megadepth_processed/",
+  ${train_common_args})
+tartan_train: >-
+  TartanAir_Multi(allow_repeat=${allow_repeat}, split=None,
+  ROOT="/workspace/gpfs_khafizov/tartan_processed",
+  ${train_common_args})
+blendedmvs_train: >-
+  BlendedMVS_Multi(allow_repeat=${allow_repeat}, split='train',
+  ROOT="/workspace/gpfs_khafizov/blendedmvs_processed",
+  ${train_common_args})
+hypersim_train: >-
+  HyperSim_Multi(allow_repeat=${allow_repeat}, split='train',
+  ROOT="/workspace/gpfs_khafizov/hypersim_processed",
+  ${train_common_args})
+mapfree_train: >-
+  MapFree_Multi(allow_repeat=False, split=None,
+  ROOT="/workspace/gpfs_khafizov/mapfree_processed/processed_mapfree_ours",
+  ${train_common_args})
+
+seven_test: SevenScenes_Multi(allow_repeat=False, split=None, ROOT="/workspace/gpfs_khafizov/seven_scenes/", resolution=(512,384), num_views=${num_test_views}, n_corres=${n_corres_test}, train_mode=False)
+# kitti_test: Kitti_Multi(allow_repeat=False, split=None, ROOT="/workspace/data/kitti/depth_selection/val_selection_cropped", resolution=[(512, 384), (512, 336), (512, 288), (512, 256), (512, 208), (512, 144), (384, 512), (336, 512), (288, 512), (256, 512)], seed=42, num_views=${num_test_views}, n_corres=${n_corres_test}, train_mode=False)
+waymo_test: Waymo_Multi(allow_repeat=False, split='test', ROOT="/workspace/gpfs_khafizov/preprocessed_cloud_wint/", resolution=(512, 384), seed=42, num_views=${num_test_views}, n_corres=${n_corres_test}, train_mode=False)
+
+train_dataset: >
+  4500 @ ${co3d_train} +
+  1700 @ ${scannetpp_train} +
+  5600 @ ${arkit_train} +
+  2200 @ ${arkit_high_train} +
+  8400 @ ${dl3dv_train} +
+  5600 @ ${wildrgbd_train} +
+  2200 @ ${scannet_train} +
+  2200 @ ${megadepth_train} +
+  5600 @ ${tartan_train} +
+  2200 @ ${blendedmvs_train} +
+  1100 @ ${hypersim_train} +
+  8400 @ ${mapfree_train} + 
+  5600 @ ${waymo_train}
+
+test_dataset: >
+  200 @ ${seven_test} +
+  200 @ ${waymo_test}
+
+seed: 0
+batch_size: 4
+accum_iter: 4
+gradient_checkpointing: False
+epochs: 10
+start_epoch: 0
+weight_decay: 0.05
+geom_lr_multiplier: 1.0
+
+lr: 1e-6
+min_lr: 1e-7
+warmup_epochs: 0.5
+amp: 1
+
+num_workers: 4
+world_size: 1
+local-rank: -1
+dist_url: 'env://'
+rank: 0
+gpu: 0
+distributed: False
+dist_backend: 'nccl'
+
+eval_freq: 1
+save_freq: 1
+keep_freq: 5
+print_freq: 100
+print_img_freq: 50000000
+num_imgs_vis: 4
+save_dir: 'checkpoints'
+exp_name: 'blind3r_denc512_view64_bcore'
+task: 'cut3r'
+logdir: ./${save_dir}/${exp_name}/logs
+output_dir: ./${save_dir}/${exp_name}/
+hydra:
+  verbose: True
+  run:
+    dir: ./${save_dir}/${exp_name}
+
+save_code: False
+wandb_logger: False
+
+raymap_only: False
+rgb_only: False
+
+test_masked: True
+# eval_modes: null
+eval_modes: [rgb_only, rgb_depth, rgb_pose, rgb_all, no_rgb_all, no_rgb_depth]
+plucker: False
+
+fimg_window_size: 0
+fimg_window_detach: True
+fimg_anchor_size: 0
+
+fimg_fusion_mode: pre_decoder
+fimg_fusion_layer: 6 # only for mid_decoder
+fimg_memory_encoder_depth: 0 # only if fimg_window_size > 0
+fimg_plucker_cache_pe: False # only if fimg_window_size > 0
+fimg_plucker_include_frame_idx: True # only if fimg_window_size > 0
+
+predict_ray_dirs: False
+fuse_layers: 4
+prior_fusion_layers: 4
+
+model_update_type: cut3r # cut3r/ttt3r/state_afg_img_ttt3r/state_afg_pose_ttt3r
+prior_fusion_mode: additive_plucker # additive/additive_plucker_only/additive_plucker/additive_plucker_depth_cross/additive_plucker_pose_adaln/additive_pose_adaln
+prior_feedback_mode: interleaved_xs # none/encoder_xs/interleaved_xs
+prior_feedback_detach_img: False
+prior_control_scale: 1.0
+prior_embed_dim: 256 # set to 768 with prior_num_heads=12 for old full-width prior encoders
+prior_num_heads: 8
+depth_prior_mode: pointmap # scalar/pointmap
+
+depth_encoder_enabled: True
+depth_enc_depth: 12
+depth_encoder_input_mode: pointmap_metric_scale # same_as_prior/scalar/pointmap/pointmap_metric_scale
+freeze_depth_encoder: False
+
+afg_tau: 1.0
+afg_pose_tau: 1.0
+
+save_pcd_modes:
+  - rgb_only
+  - rgb_all
+  - no_rgb_all
+  - no_rgb_depth
+save_pcd_num_batches: 1
+save_pcd_num_samples: 3

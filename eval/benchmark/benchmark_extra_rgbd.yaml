@@ -1,0 +1,39 @@
+version: 2
+run:
+  model_name: Blind3r
+  checkpoint: weights/checkpoint_v64_afgimg.pth
+  model_update_type: state_afg_img_ttt3r
+  afg_tau: null
+  afg_pose_tau: null
+  output_root: ./eval_results/benchmark
+  run_name: scannet_small
+  datasets: all
+  scenarios: rgb_only, rgb_depth, rgb_poseintr, rgb_depth_poseintr
+  size: 512
+  num_views: 90
+  seq_length: 10
+  icp_max_points: 1000000
+  reconstruction_max_points: 1000000
+  seed: 0
+  max_batches: 50
+  amp: false
+  fast_inference: true
+  fully_recurrent: false
+  revisit: 1
+  precision: tf32
+  manifest: null
+  manifest_out: null
+  save_rgb_images: false
+  save_ply_scenarios: all
+  save_depth_scenarios: none
+  save_ply_num_samples: 1
+  save_ply_confidence_threshold: null
+  save_max_points: 500000
+datasets:
+  scannet:
+    target: eval.benchmark.data.Scannet
+    root: ${PRIORSHIFT_SCANNET_ROOT:-data/scannet}
+    kwargs:
+      split: test
+      seed: 42
+      full_video: true

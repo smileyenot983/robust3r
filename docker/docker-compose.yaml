@@ -1,0 +1,37 @@
+services:
+  robust3r:
+    image: robust3r:local
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      args:
+        INSTALL_GSPLAT: ${INSTALL_GSPLAT:-false}
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    init: true
+    stdin_open: true
+    tty: true
+    shm_size: ${SHM_SIZE:-8gb}
+    environment:
+      TRACKIO_DIR: /opt/robust3r/checkpoints/trackio
+    volumes:
+      - type: bind
+        source: ${WEIGHTS_DIR:-../weights}
+        target: /opt/robust3r/weights
+        read_only: true
+      - type: bind
+        source: ${DATA_DIR:-../data}
+        target: /opt/robust3r/data
+        read_only: true
+      - type: bind
+        source: ${OUTPUT_DIR:-../eval_results}
+        target: /opt/robust3r/eval_results
+      - type: bind
+        source: ${CHECKPOINTS_DIR:-../checkpoints}
+        target: /opt/robust3r/checkpoints
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${GPU_DEVICE:-0}"]
+              capabilities: [gpu]

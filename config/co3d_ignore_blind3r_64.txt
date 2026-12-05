@@ -1,0 +1,24 @@
+# CO3D scenes with too few valid depth frames for Blind3r 64-view training.
+# Format: category/instance
+bench/464_65781_129751
+kite/380_45220_90444
+hotdog/397_50328_98804
+stopsign/417_57741_111348
+plant/612_97555_195822
+hydrant/443_63534_125919
+parkingmeter/105_12597_24882
+umbrella/563_81188_159937
+bottle/608_95651_192018
+stopsign/421_58420_112567
+stopsign/567_82275_162284
+stopsign/599_92267_182752
+sandwich/369_40367_79782
+toytruck/77_7882_16033
+parkingmeter/464_65766_129279
+orange/189_20398_38586
+umbrella/438_62664_123967
+pizza/598_91769_182340
+couch/602_93501_186860
+wineglass/472_66760_131233
+kite/508_73212_142602
+

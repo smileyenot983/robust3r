@@ -1,0 +1,10 @@
+Robust3R code and published model weights are licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+
+License terms:
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Robust3R builds on CUT3R, DUSt3R, and CroCo, with modifications for reconstruction
+from unreliable multimodal inputs. Retain the upstream copyright and license
+notices in LICENSE_CUT3R, src/croco/LICENSE, src/croco/NOTICE, and
+individual source files. Third-party components retain their respective terms.
