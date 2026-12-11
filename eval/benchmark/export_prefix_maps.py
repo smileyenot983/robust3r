@@ -669,7 +669,8 @@ def parse_args(argv=None, environment=None):
     parser.add_argument(
         "--precision",
         choices=("fp32", "tf32", "bf16", "fp16"),
-        default=defaults["precision"],
+        default=None,
+        help="defaults to the config precision on CUDA and to fp32 on CPU",
     )
     parser.add_argument("--seed", type=int, default=defaults["seed"])
     parser.add_argument("--device", default="cuda")
@@ -696,7 +697,12 @@ def parse_args(argv=None, environment=None):
     elif args.depths_dir is None or args.poses_dir is None or args.intrinsics is None:
         parser.error("Benchmark corruption/recovery scenarios require --depths-dir, --poses-dir, and --intrinsics")
     if args.precision is None:
-        args.precision = "fp16" if defaults.get("amp") else "fp32"
+        if not str(args.device).startswith("cuda"):
+            args.precision = "fp32"
+        elif defaults["precision"] is not None:
+            args.precision = defaults["precision"]
+        else:
+            args.precision = "fp16" if defaults.get("amp") else "fp32"
     if args.confidence_threshold is not None and not np.isfinite(
         args.confidence_threshold
     ):

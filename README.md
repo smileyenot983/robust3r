@@ -34,8 +34,9 @@ Run commands from the repository root. Docker Compose uses
 - [Evaluation and benchmarking](docs/eval.md)
 - [Dataset preparation](docs/preprocess.md)
 
-The published checkpoint is `checkpoint_v64_afgimg.pth`. Inference, evaluation,
-and profiling default to image AFG + TTT3R (`state_afg_img_ttt3r`).
+The published checkpoint is `checkpoint_v64_bcore1.pth`, which produced the
+paper's results. Inference, evaluation, and profiling default to image AFG +
+TTT3R (`state_afg_img_ttt3r`).
 
 ## TODO
 

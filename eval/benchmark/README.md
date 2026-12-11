@@ -12,28 +12,32 @@ From the repository root:
 bash eval/benchmark/run.sh --list-datasets
 bash eval/benchmark/run.sh --list-scenarios
 
-CHECKPOINT=weights/checkpoint_v64_afgimg.pth SEVEN_SCENES_ROOT=/data/7scenes \
+CHECKPOINT=weights/checkpoint_v64_bcore1.pth SEVEN_SCENES_ROOT=/data/7scenes \
   bash eval/benchmark/run.sh \
   --datasets 7scenes --scenarios input_modalities \
   --num-views 16 --seq-length 16 --max-batches 1 \
   --precision fp32 --output-dir eval_results/benchmark/smoke
 ```
 
-`--max-batches` limits sequences per dataset; the main YAML defaults to five.
+`--max-batches` limits sequences per dataset; both YAMLs default to 50.
 Set it to the desired sequence count, or set `run.max_batches: null` in a config
 to evaluate every selected sequence. This short run is a regression check,
 not a complete benchmark result.
 
 ## Data and configuration
 
-`benchmark.yaml` registers prepared 7Scenes and NeuralRGBD sequences. Set
+`benchmark.yaml` registers prepared 7Scenes and NeuralRGBD sequences with the
+settings of the paper's reconstruction runs: 700-frame cutoff, 70 sampled
+frames, TF32, and `stairs/seq-01`, `stairs/seq-04` (7Scenes) and `thin_geometry`
+(NeuralRGBD) excluded. Set
 `SEVEN_SCENES_ROOT` / `NRGBD_ROOT` in the Bash launcher, the corresponding
 `PRIORSHIFT_7SCENES_ROOT` / `PRIORSHIFT_NRGBD_ROOT` variables directly, or
 `--dataset-root NAME=PATH`. Default roots are `data/7scenes` and `data/nrgbd`.
 
 `benchmark_extra_rgbd.yaml` retains the separate prepared native ScanNet run:
 set `PRIORSHIFT_SCANNET_ROOT` or `--dataset-root scannet=PATH`. Its
-precision, frame-selection, and export settings differ from the main config;
+frame selection (90-frame cutoff, 10 sampled frames) and export settings differ
+from the main config;
 choose configurations explicitly when reporting results.
 
 The shared loaders also support Bonn, TUM, DL3DV, KITTI, and flat prepared RGB-D-pose
@@ -47,7 +51,7 @@ score those estimated priors as ground truth. See loader arguments in `data.py`.
 
 Run settings resolve as CLI, environment, YAML, then built-in defaults.
 Image AFG + TTT3R (`state_afg_img_ttt3r`) is the default state update for
-inference, evaluation, and profiling, matching the published checkpoint.
+inference, evaluation, and profiling.
 `--model-update-type` selects `ttt3r`, `cut3r`, `state_afg_img_ttt3r`, or
 `state_afg_pose_ttt3r`; the AFG variants combine their gate with TTT3R.
 To reproduce earlier results, explicitly select the update recorded in that run.
@@ -57,8 +61,9 @@ To reproduce earlier results, explicitly select the update recorded in that run.
 `num_views` is the initial frame cutoff; `seq_length` is the number of frames
 sampled from it. Scalars run one pair. Equal-length lists are zipped, with a
 scalar broadcast if necessary, into sequential runs under `nvN_slM/`. Use
-explicit values for a smoke run; the main YAML retains the original long-sequence
-sweep defaults. A multi-pair sweep cannot share one explicit frame manifest.
+explicit values for a smoke run. For a sequence-length sweep, set `run.num_views`
+and `run.seq_length` to equal lists (for example `[25, 50, 100, 200, 500]`) in a
+copy of the config. A multi-pair sweep cannot share one explicit frame manifest.
 
 ## Scenarios
 
@@ -133,7 +138,7 @@ For synthetic runtime measurements:
 
 ```bash
 python eval/benchmark/profile_inference.py \
-  --checkpoint weights/checkpoint_v64_afgimg.pth \
+  --checkpoint weights/checkpoint_v64_bcore1.pth \
   --resolution 384 512 --num-views 16 --precision fp32
 ```
 

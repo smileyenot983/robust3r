@@ -352,7 +352,11 @@ def parse_benchmark_runs(argv=None, environment=None):
     elif amp_cli or no_amp_cli:
         effective_precision = "fp16" if args.amp else "fp32"
     elif args.precision is not None:
-        effective_precision = args.precision
+        # Reduced config precisions need CUDA; without it, fall back to the
+        # only CPU-supported precision instead of failing a default run.
+        effective_precision = (
+            args.precision if torch.cuda.is_available() else "fp32"
+        )
     else:
         effective_precision = "fp16" if args.amp else "fp32"
     args.precision = effective_precision

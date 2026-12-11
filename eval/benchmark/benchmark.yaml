@@ -1,37 +1,26 @@
 version: 2
 run:
   model_name: Blind3r
-  checkpoint: weights/checkpoint_v64_afgimg.pth
+  checkpoint: weights/checkpoint_v64_bcore1.pth
   model_update_type: state_afg_img_ttt3r
   afg_tau: null
   afg_pose_tau: null
   output_root: ./eval_results/benchmark
-  run_name: bigsweep_afg_img_ttt3r
+  run_name: seven_nrgbd
   datasets: all
   scenarios: all
   size: 512
-  num_views:
-  - 150
-  - 200
-  - 250
-  - 300
-  - 400
-  - 500
-  seq_length:
-  - 150
-  - 200
-  - 250
-  - 300
-  - 400
-  - 500
+  num_views: 700
+  seq_length: 70
   icp_max_points: 1000000
   reconstruction_max_points: 1000000
   seed: 0
-  max_batches: 5
+  max_batches: 50
   amp: false
-  fast_inference: false
+  fast_inference: true
+  fully_recurrent: false
   revisit: 1
-  precision: null
+  precision: tf32
   manifest: null
   manifest_out: null
   save_rgb_images: false
@@ -48,6 +37,9 @@ datasets:
       split: test
       seed: 42
       full_video: true
+      exclude_scenes:
+      - stairs/seq-01
+      - stairs/seq-04
   nrgbd:
     target: eval.benchmark.data.NRGBD
     root: ${PRIORSHIFT_NRGBD_ROOT:-data/nrgbd}
@@ -56,5 +48,4 @@ datasets:
       seed: 42
       full_video: true
       exclude_scenes:
-      - grey_white_room
-      - staircase
+      - thin_geometry
