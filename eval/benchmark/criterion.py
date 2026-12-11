@@ -5,12 +5,10 @@ from dust3r.utils.misc import invalid_to_zeros, invalid_to_nans
 from dust3r.utils.geometry import inv, geotrf, depthmap_to_pts3d
 from dust3r.utils.camera import pose_encoding_to_camera
 
-
 class BaseCriterion(nn.Module):
     def __init__(self, reduction="mean"):
         super().__init__()
         self.reduction = reduction
-
 
 class Criterion(nn.Module):
     def __init__(self, criterion=None):
@@ -30,7 +28,6 @@ class Criterion(nn.Module):
             loss.criterion.reduction = mode  # make it return the loss for each sample
             loss = loss._loss2  # we assume loss is a Multiloss
         return res
-
 
 class MultiLoss(nn.Module):
     """Easily combinable losses (also keep track of individual loss values):
@@ -92,7 +89,6 @@ class MultiLoss(nn.Module):
 
         return loss, details
 
-
 class LLoss(BaseCriterion):
     """L-norm loss"""
 
@@ -113,16 +109,13 @@ class LLoss(BaseCriterion):
     def distance(self, a, b):
         raise NotImplementedError()
 
-
 class L21Loss(LLoss):
     """Euclidean distance between 3d points"""
 
     def distance(self, a, b):
         return torch.norm(a - b, dim=-1)  # normalized L2 distance
 
-
 L21 = L21Loss()
-
 
 def get_pred_pts3d(gt, pred, use_pose=False):
     if "depth" in pred and "pseudo_focal" in pred:
@@ -150,7 +143,6 @@ def get_pred_pts3d(gt, pred, use_pose=False):
 
     return pts3d
 
-
 def Sum(losses, masks, conf=None):
     loss, mask = losses[0], masks[0]
     if loss.ndim > 0:
@@ -163,7 +155,6 @@ def Sum(losses, masks, conf=None):
         for loss2 in losses[1:]:
             loss = loss + loss2
         return loss
-
 
 def get_norm_factor(pts, norm_mode="avg_dis", valids=None, fix_first=True):
     assert pts[0].ndim >= 3 and pts[0].shape[-1] == 3
@@ -204,7 +195,6 @@ def get_norm_factor(pts, norm_mode="avg_dis", valids=None, fix_first=True):
 
     return norm_factor
 
-
 def normalize_pointcloud_t(
     pts, norm_mode="avg_dis", valids=None, fix_first=True, gt=False
 ):
@@ -216,20 +206,14 @@ def normalize_pointcloud_t(
             res.append(pt / norm_factor)
 
     else:
-        # pts_l, pts_r = pts
-        # use pts_l and pts_r[-1] as pts to normalize
         norm_factor = get_norm_factor(pts, norm_mode, valids, fix_first)
 
         res = []
 
         for i in range(len(pts)):
             res.append(pts[i] / norm_factor)
-            # res_r.append(pts_r[i] / norm_factor)
-
-        # res = [res_l, res_r]
 
     return res, norm_factor
-
 
 @torch.no_grad()
 def get_joint_pointcloud_depth(zs, valid_masks=None, quantile=0.5):
@@ -248,7 +232,6 @@ def get_joint_pointcloud_depth(zs, valid_masks=None, quantile=0.5):
     else:
         shift_z = torch.nanquantile(_zs, quantile, dim=-1)
     return shift_z  # (B,)
-
 
 @torch.no_grad()
 def get_joint_pointcloud_center_scale(pts, valid_masks=None, z_only=False, center=True):
@@ -271,7 +254,6 @@ def get_joint_pointcloud_center_scale(pts, valid_masks=None, z_only=False, cente
     _norm = ((_pts - _center) if center else _pts).norm(dim=-1)
     scale = torch.nanmedian(_norm, dim=1).values
     return _center[:, None, :, :], scale[:, None, None, None]
-
 
 class Regr3D_t(Criterion, MultiLoss):
     def __init__(self, criterion, norm_mode="avg_dis", gt_scale=False, fix_first=True):
@@ -301,13 +283,6 @@ class Regr3D_t(Criterion, MultiLoss):
 
             valids.append(valid)
             pr_pts.append(get_pred_pts3d(gt, preds[i], use_pose=True))
-            # if i != len(gts)-1:
-            #     pr_pts_l.append(get_pred_pts3d(gt, preds[i][0], use_pose=(i!=0)))
-
-            # if i != 0:
-            #     pr_pts_r.append(get_pred_pts3d(gt, preds[i-1][1], use_pose=(i!=0)))
-
-        # pr_pts = (pr_pts_l, pr_pts_r)
 
         if self.norm_mode:
             pr_pts, pr_factor = normalize_pointcloud_t(
@@ -395,7 +370,6 @@ class Regr3D_t(Criterion, MultiLoss):
 
         return Sum(loss_all, mask_all, conf_all), (details | monitoring), factor_loss
 
-
 class Regr3D_t_ShiftInv(Regr3D_t):
     """Same than Regr3D but invariant to depth shift."""
 
@@ -405,11 +379,9 @@ class Regr3D_t_ShiftInv(Regr3D_t):
             super().get_all_pts3d_t(gts, preds)
         )
 
-        # pred_pts_l, pred_pts_r = pred_pts
         gt_zs = [gt_pt[..., 2] for gt_pt in gt_pts]
 
         pred_zs = [pred_pt[..., 2] for pred_pt in pred_pts]
-        # pred_zs.append(pred_pts_r[-1][..., 2])
 
         # compute median depth
         gt_shift_z = get_joint_pointcloud_depth(gt_zs, masks)[:, None, None]
@@ -420,7 +392,6 @@ class Regr3D_t_ShiftInv(Regr3D_t):
             gt_pts[i][..., 2] -= gt_shift_z
 
         for i in range(len(pred_pts)):
-            # for j in range(len(pred_pts[i])):
             pred_pts[i][..., 2] -= pred_shift_z
 
         monitoring = dict(
@@ -429,7 +400,6 @@ class Regr3D_t_ShiftInv(Regr3D_t):
             pred_shift_z=pred_shift_z.mean().detach(),
         )
         return gt_pts, pred_pts, gt_factor, pr_factor, masks, monitoring
-
 
 class Regr3D_t_ScaleInv(Regr3D_t):
     """Same than Regr3D but invariant to depth shift.
@@ -444,12 +414,7 @@ class Regr3D_t_ScaleInv(Regr3D_t):
 
         # measure scene scale
 
-        # pred_pts_l, pred_pts_r = pred_pts
-
-        pred_pts_all = [
-            x.clone() for x in pred_pts
-        ]  # [pred_pt for pred_pt in pred_pts_l]
-        # pred_pts_all.append(pred_pts_r[-1])
+        pred_pts_all = [x.clone() for x in pred_pts]
 
         _, gt_scale = get_joint_pointcloud_center_scale(gt_pts, masks)
         _, pred_scale = get_joint_pointcloud_center_scale(pred_pts_all, masks)
@@ -460,12 +425,10 @@ class Regr3D_t_ScaleInv(Regr3D_t):
         # subtract the median depth
         if self.gt_scale:
             for i in range(len(pred_pts)):
-                # for j in range(len(pred_pts[i])):
                 pred_pts[i] *= gt_scale / pred_scale
 
         else:
             for i in range(len(pred_pts)):
-                # for j in range(len(pred_pts[i])):
                 pred_pts[i] *= pred_scale / gt_scale
 
             for i in range(len(gt_pts)):
@@ -476,7 +439,6 @@ class Regr3D_t_ScaleInv(Regr3D_t):
         )
 
         return gt_pts, pred_pts, gt_factor, pr_factor, masks, monitoring
-
 
 class Regr3D_t_ScaleShiftInv(Regr3D_t_ScaleInv, Regr3D_t_ShiftInv):
     # calls Regr3D_ShiftInv first, then Regr3D_ScaleInv

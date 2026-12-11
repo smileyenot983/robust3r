@@ -277,18 +277,10 @@ class BaseStereoViewDataset:
 
         # high-quality Lanczos down-scaling
         target_resolution = np.array(resolution)
-        # # if self.aug_crop > 1:
-        # #     target_resolution += rng.integers(0, self.aug_crop)
-        # if resolution != (224, 224):
-        #     halfw, halfh = ((2*(W//2))//16)*8, ((2*(H//2))//16)*8
-        #     ## Recale with max factor, so  one of width or height might be larger than target_resolution
-        #     image, depthmap, intrinsics = cropping.rescale_image_depthmap(image, depthmap, intrinsics, (2*halfw, 2*halfh))
-        # else:
         image, depthmap, intrinsics = cropping.rescale_image_depthmap(
             image, depthmap, intrinsics, target_resolution
         )
         # actual cropping (if necessary) with bilinear interpolation
-        # if resolution == (224, 224):
         intrinsics2 = cropping.camera_matrix_of_crop(
             intrinsics, image.size, resolution, offset_factor=0.5
         )

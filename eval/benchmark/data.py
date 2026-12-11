@@ -1,6 +1,5 @@
 import os
 import cv2
-import json
 import numpy as np
 import os.path as osp
 import re
@@ -16,7 +15,6 @@ from eval.benchmark.kitti_odometry import (
     read_calibration,
     resolve_velodyne_to_camera0,
 )
-
 
 def imread_cv2(path, options=cv2.IMREAD_COLOR):
     """Read an image with Unicode-path support and RGB channel order."""
@@ -64,13 +62,11 @@ def _validate_exclude_scenes(value, dataset_name):
         )
     return frozenset(names)
 
-
 def _is_excluded_scene(scene_id, exclude_scenes, *, include_parent=False):
     normalized = str(scene_id).replace("\\", "/").strip("/")
     if normalized in exclude_scenes:
         return True
     return include_parent and normalized.split("/", 1)[0] in exclude_scenes
-
 
 class FlatRGBDPose(BaseStereoViewDataset):
     """RGB-D sequences stored as matched flat frame triplets.
@@ -524,7 +520,6 @@ class FlatRGBDPose(BaseStereoViewDataset):
             )
         return views
 
-
 class DL3DV(BaseStereoViewDataset):
     """Prepared DL3DV scenes in CUT3R's ``scene/dense`` layout.
 
@@ -749,7 +744,6 @@ class DL3DV(BaseStereoViewDataset):
             )
         return views
 
-
 class SevenScenes(BaseStereoViewDataset):
     def __init__(
         self,
@@ -761,7 +755,6 @@ class SevenScenes(BaseStereoViewDataset):
         full_video=False,
         tuple_list=None,
         seq_id=None,
-        rebuttal=False,
         shuffle_seed=-1,
         tta_mode='all',
         exclude_scenes=None,
@@ -781,9 +774,8 @@ class SevenScenes(BaseStereoViewDataset):
         self.test_id = test_id
         self.full_video = full_video
         self.seq_id = seq_id
-        self.rebuttal = rebuttal
         self.shuffle_seed = shuffle_seed
-        self.tta_mode = tta_mode # <--- ADD THIS
+        self.tta_mode = tta_mode
 
         # load all scenes
         self.load_all_tuples(tuple_list)
@@ -797,8 +789,6 @@ class SevenScenes(BaseStereoViewDataset):
     def load_all_tuples(self, tuple_list):
         if tuple_list is not None:
             self.tuple_list = tuple_list
-            # with open(tuple_path) as f:
-            #     self.tuple_list = f.read().splitlines()
 
         else:
             self.tuple_list = None
@@ -925,7 +915,6 @@ class SevenScenes(BaseStereoViewDataset):
         if selected_scene_ids and not self.scene_list:
             raise ValueError("SevenScenes exclude_scenes removed every sequence")
 
-        # self.scene_list = self.scene_list[:10]
         print(f"Found {len(self.scene_list)} sequences in split {self.split}")
         if self.exclude_scenes:
             print(
@@ -966,7 +955,6 @@ class SevenScenes(BaseStereoViewDataset):
         intrinsics_ = np.array([[fx, 0, cx], [0, fy, cy], [0, 0, 1]], dtype=np.float32)
 
         views = []
-        # img_idxs = img_idxs[:4]
         imgs_idxs = deque(img_idxs)
         if self.shuffle_seed >= 0:
             imgs_idxs = shuffle_deque(imgs_idxs)
@@ -988,7 +976,7 @@ class SevenScenes(BaseStereoViewDataset):
 
             camera_pose = np.loadtxt(posepath).astype(np.float32)
 
-            if resolution != (224, 224) or self.rebuttal:
+            if resolution != (224, 224):
                 rgb_image, depthmap, intrinsics = self._crop_resize_if_necessary(
                     rgb_image, depthmap, intrinsics_, resolution, rng=rng, info=impath
                 )
@@ -1030,7 +1018,6 @@ class NRGBD(BaseStereoViewDataset):
         full_video=False,
         tuple_list=None,
         seq_id=None,
-        rebuttal=False,
         shuffle_seed=-1,
         seq_length=1,
         exclude_scenes=None,
@@ -1051,7 +1038,6 @@ class NRGBD(BaseStereoViewDataset):
         self.test_id = test_id
         self.full_video = full_video
         self.seq_id = seq_id
-        self.rebuttal = rebuttal
         self.shuffle_seed = shuffle_seed
 
         # load all scenes
@@ -1067,8 +1053,6 @@ class NRGBD(BaseStereoViewDataset):
     def load_all_tuples(self, tuple_list):
         if tuple_list is not None:
             self.tuple_list = tuple_list
-            # with open(tuple_path) as f:
-            #     self.tuple_list = f.read().splitlines()
 
         else:
             self.tuple_list = None
@@ -1164,15 +1148,12 @@ class NRGBD(BaseStereoViewDataset):
         posepath = osp.join(self.ROOT, scene_id, f"poses.txt")
         camera_poses, valids = self.load_poses(posepath)
 
-        # img_idxs = img_idxs[:self.seq_length]
         imgs_idxs = deque(img_idxs)
         if self.shuffle_seed >= 0:
             imgs_idxs = shuffle_deque(imgs_idxs, self.seq_length, self.shuffle_seed)
             self.shuffle_seed += 1
 
         views = []
-
-        # imgs_idxs = imgs_idxs[:self.seq_length]
 
         while len(imgs_idxs) > 0:
             im_idx = imgs_idxs.popleft()
@@ -1191,7 +1172,7 @@ class NRGBD(BaseStereoViewDataset):
             camera_pose = camera_poses[int(im_idx)]
             # gl to cv
             camera_pose[:, 1:3] *= -1.0
-            if resolution != (224, 224) or self.rebuttal:
+            if resolution != (224, 224):
                 rgb_image, depthmap, intrinsics = self._crop_resize_if_necessary(
                     rgb_image, depthmap, intrinsics_, resolution, rng=rng, info=impath
                 )
@@ -1234,7 +1215,6 @@ class KITTI(BaseStereoViewDataset):
         full_video=False,
         sample_pairs=False,
         shuffle_seed=-1,
-        rebuttal=False,
         seq_length=1,
         *args,
         ROOT,
@@ -1251,7 +1231,6 @@ class KITTI(BaseStereoViewDataset):
         self.full_video = full_video
         self.sample_pairs = sample_pairs
         self.shuffle_seed = shuffle_seed
-        self.rebuttal = rebuttal
 
         self.img_folder = 'image_gathered'
         self.depth_folder = 'groundtruth_depth_gathered'
@@ -1311,7 +1290,7 @@ class KITTI(BaseStereoViewDataset):
 
             camera_pose = np.loadtxt(posepath).astype(np.float32)
 
-            if resolution != (224, 224) or self.rebuttal:
+            if resolution != (224, 224):
                 rgb_image, depthmap, intrinsics = self._crop_resize_if_necessary(
                     rgb_image, depthmap, intrinsics_, resolution, rng=rng, info=impath
                 )
@@ -1342,7 +1321,6 @@ class KITTI(BaseStereoViewDataset):
                 )
             )
         return views
-
 
 class KITTIOdometry(BaseStereoViewDataset):
     """KITTI Odometry using image_2, sparse Velodyne depth, and GT poses."""
@@ -1527,7 +1505,6 @@ class KITTIOdometry(BaseStereoViewDataset):
             )
         return views
 
-
 class Sintel(BaseStereoViewDataset):
     def __init__(
         self,
@@ -1539,7 +1516,6 @@ class Sintel(BaseStereoViewDataset):
         full_video=False,
         sample_pairs=False,
         shuffle_seed=-1,
-        rebuttal=False,
         seq_length=1,
         *args,
         ROOT,
@@ -1556,7 +1532,6 @@ class Sintel(BaseStereoViewDataset):
         self.full_video = full_video
         self.sample_pairs = sample_pairs
         self.shuffle_seed = shuffle_seed
-        self.rebuttal = rebuttal
 
         self.img_folder = 'final'
         self.depth_folder = 'depth'
@@ -1674,7 +1649,7 @@ class Sintel(BaseStereoViewDataset):
             depthmap[depthmap > 10] = 0
             depthmap[depthmap < 1e-3] = 0
 
-            if resolution != (224, 224) or self.rebuttal:
+            if resolution != (224, 224):
                 rgb_image, depthmap, intrinsics = self._crop_resize_if_necessary(
                     rgb_image, depthmap, intrinsics_, resolution, rng=rng, info=impath
                 )
@@ -1719,7 +1694,6 @@ class Bonn(BaseStereoViewDataset):
         full_video=False,
         sample_pairs=False,
         shuffle_seed=-1,
-        rebuttal=False,
         seq_length=1,
         *args,
         ROOT,
@@ -1736,7 +1710,6 @@ class Bonn(BaseStereoViewDataset):
         self.full_video = full_video
         self.sample_pairs = sample_pairs
         self.shuffle_seed = shuffle_seed
-        self.rebuttal = rebuttal
 
         self.img_folder = 'rgb_110'
         self.depth_folder = 'depth_110'
@@ -1753,8 +1726,6 @@ class Bonn(BaseStereoViewDataset):
 
         self.scene_list = sorted(os.listdir(base_dir))[:10]
 
-        # self.scene_list.e
-
         print(f"[Bonn] found {len(self.scene_list)} scenes")
 
     def _get_views(self, idx, resolution, rng):
@@ -1765,7 +1736,6 @@ class Bonn(BaseStereoViewDataset):
 
         num_files = len(os.listdir(data_path))
 
-        # img_idxs = os.listdir(data_path)
         img_idxs = [i for i in range(num_files)]
         img_idxs = select_frames(
             img_idxs,
@@ -1781,7 +1751,6 @@ class Bonn(BaseStereoViewDataset):
         depth_names = sorted(os.listdir(osp.join(self.ROOT, scene_id, self.depth_folder)))
 
         views = []
-        # img_idxs = img_idxs[:self.seq_length]
         imgs_idxs = deque(img_idxs)
         if self.shuffle_seed >= 0:
             imgs_idxs = shuffle_deque(imgs_idxs)
@@ -1795,8 +1764,6 @@ class Bonn(BaseStereoViewDataset):
             depthmap = np.asarray(Image.open(depthpath))
             depthmap = depthmap.astype(np.float32) / 5000.0
             depthmap[depthmap == 0] = -1.0
-            # depthmap[depthmap > 10] = 0
-            # depthmap[depthmap < 1e-3] = 0
 
             rgb_image = imread_cv2(impath)
             rgb_image = cv2.resize(rgb_image, (depthmap.shape[1], depthmap.shape[0]))
@@ -1819,7 +1786,7 @@ class Bonn(BaseStereoViewDataset):
 
                 camera_pose = np.linalg.inv(camera_pose)
 
-            if resolution != (224, 224) or self.rebuttal:
+            if resolution != (224, 224):
                 rgb_image, depthmap, intrinsics = self._crop_resize_if_necessary(
                     rgb_image, depthmap, intrinsics_, resolution, rng=rng, info=impath
                 )
@@ -1861,7 +1828,6 @@ class Waymo(BaseStereoViewDataset):
         full_video=False,
         sample_pairs=False,
         shuffle_seed=-1,
-        rebuttal=False,
         seq_length=1,
         *args,
         ROOT,
@@ -1878,11 +1844,7 @@ class Waymo(BaseStereoViewDataset):
         self.full_video = full_video
         self.sample_pairs = sample_pairs
         self.shuffle_seed = shuffle_seed
-        self.rebuttal = rebuttal
 
-        # self.img_folder = 'rgb_110'
-        # self.depth_folder = 'depth_110'
-        # self.gt_file = 'groundtruth_110.txt'
         self.seq_length = seq_length
 
         # load all scenes
@@ -1893,14 +1855,7 @@ class Waymo(BaseStereoViewDataset):
     
     def load_all_scenes(self, base_dir):
 
-        # self.scene_list = sorted(os.listdir(base_dir))[:10]
-
         self.scene_list = sorted([fold for fold in os.listdir(base_dir) if fold.endswith('tfrecord')])[1:21]
-
-        # self.scene_list.pop(29)
-        # self.scene_list.pop(40)
-        # self.scene_list.pop(90)
-        # self.scene_list.pop(3)
 
         print(f"[Waymo] found {len(self.scene_list)} scenes")
 
@@ -1953,7 +1908,7 @@ class Waymo(BaseStereoViewDataset):
             intrinsics = np.float32(camera_params["intrinsics"])
             camera_pose = np.float32(camera_params["cam2world"])
 
-            if resolution != (224, 224) or self.rebuttal:
+            if resolution != (224, 224):
                 rgb_image, depthmap, intrinsics = self._crop_resize_if_necessary(
                     rgb_image, depthmap, intrinsics, resolution, rng=rng, info=impath
                 )
@@ -2097,7 +2052,6 @@ class DTU(BaseStereoViewDataset):
         )
 
         views = []
-        # img_idxs = img_idxs[:self.seq_length]
         imgs_idxs = deque(img_idxs)
 
         while len(imgs_idxs) > 0:
@@ -2131,9 +2085,6 @@ class DTU(BaseStereoViewDataset):
             camera_pose = np.linalg.inv(camera_pose)
 
             camera_pose[:3,3] /= 100
-
-            # intrinsics[0][0] *= 100
-            # intrinsics[1][1] *= 100
 
             if resolution != (224, 224):
                 rgb_image, depthmap, intrinsics = self._crop_resize_if_necessary(
@@ -2169,7 +2120,6 @@ class DTU(BaseStereoViewDataset):
 
         return views
 
-
 class Scannet(BaseStereoViewDataset):
     def __init__(
         self,
@@ -2181,7 +2131,6 @@ class Scannet(BaseStereoViewDataset):
         full_video=False,
         sample_pairs=False,
         shuffle_seed=-1,
-        rebuttal=False,
         seq_length=1,
         *args,
         ROOT,
@@ -2196,7 +2145,6 @@ class Scannet(BaseStereoViewDataset):
         self.test_id = test_id
         self.full_video = full_video
         self.shuffle_seed = shuffle_seed
-        self.rebuttal = rebuttal
         self.seq_length = seq_length
 
         self.img_folder = 'color_90'
@@ -2222,7 +2170,6 @@ class Scannet(BaseStereoViewDataset):
         data_path = osp.join(self.ROOT, scene_id, self.img_folder)
         num_files = len(os.listdir(data_path))
 
-        # img_idxs = os.listdir(data_path)
         img_idxs = [i for i in range(num_files)]
         img_idxs = select_frames(
             img_idxs,
@@ -2239,7 +2186,6 @@ class Scannet(BaseStereoViewDataset):
         pose_names = sorted(os.listdir(osp.join(self.ROOT, scene_id, self.gt_folder)))
 
         views = []
-        # img_idxs = img_idxs[:self.seq_length]
         imgs_idxs = deque(img_idxs)
         if self.shuffle_seed >= 0:
             imgs_idxs = shuffle_deque(imgs_idxs)
@@ -2253,7 +2199,6 @@ class Scannet(BaseStereoViewDataset):
 
             rgb_image = imread_cv2(impath)
 
-            # depthmap = np.asarray(Image.open(depthpath))
             depthmap = imread_cv2(
                 osp.join(depthpath), cv2.IMREAD_UNCHANGED
             )
@@ -2264,7 +2209,7 @@ class Scannet(BaseStereoViewDataset):
 
             camera_pose = np.loadtxt(posepath).astype(np.float32)
 
-            if resolution != (224, 224) or self.rebuttal:
+            if resolution != (224, 224):
                 rgb_image, depthmap, intrinsics = self._crop_resize_if_necessary(
                     rgb_image, depthmap, intrinsics_, resolution, rng=rng, info=impath
                 )
@@ -2295,7 +2240,6 @@ class Scannet(BaseStereoViewDataset):
             )
         return views
 
-
 class ScannetSmall(BaseStereoViewDataset):
     def __init__(
         self,
@@ -2307,7 +2251,6 @@ class ScannetSmall(BaseStereoViewDataset):
         full_video=False,
         sample_pairs=False,
         shuffle_seed=-1,
-        rebuttal=False,
         seq_length=1,
         *args,
         ROOT,
@@ -2322,7 +2265,6 @@ class ScannetSmall(BaseStereoViewDataset):
         self.test_id = test_id
         self.full_video = full_video
         self.shuffle_seed = shuffle_seed
-        self.rebuttal = rebuttal
         self.seq_length = seq_length
 
         self.img_folder = 'color'
@@ -2348,7 +2290,6 @@ class ScannetSmall(BaseStereoViewDataset):
         data_path = osp.join(self.ROOT, scene_id, self.img_folder)
         num_files = len(os.listdir(data_path))
 
-        # img_idxs = os.listdir(data_path)
         img_idxs = [i for i in range(num_files)]
         img_idxs = select_frames(
             img_idxs,
@@ -2365,7 +2306,6 @@ class ScannetSmall(BaseStereoViewDataset):
         pose_names = sorted(os.listdir(osp.join(self.ROOT, scene_id, self.gt_folder)))
 
         views = []
-        # img_idxs = img_idxs[:self.seq_length]
         imgs_idxs = deque(img_idxs)
         if self.shuffle_seed >= 0:
             imgs_idxs = shuffle_deque(imgs_idxs)
@@ -2379,7 +2319,6 @@ class ScannetSmall(BaseStereoViewDataset):
 
             rgb_image = imread_cv2(impath)
 
-            # depthmap = np.asarray(Image.open(depthpath))
             depthmap = imread_cv2(
                 osp.join(depthpath), cv2.IMREAD_UNCHANGED
             )
@@ -2390,7 +2329,7 @@ class ScannetSmall(BaseStereoViewDataset):
 
             camera_pose = np.load(posepath)["pose"].astype(np.float32)
 
-            if resolution != (224, 224) or self.rebuttal:
+            if resolution != (224, 224):
                 rgb_image, depthmap, intrinsics = self._crop_resize_if_necessary(
                     rgb_image, depthmap, intrinsics_, resolution, rng=rng, info=impath
                 )
@@ -2432,7 +2371,6 @@ class ScannetPP(BaseStereoViewDataset):
         full_video=False,
         sample_pairs=False,
         shuffle_seed=-1,
-        rebuttal=False,
         *args,
         ROOT,
         **kwargs,
@@ -2447,7 +2385,6 @@ class ScannetPP(BaseStereoViewDataset):
         self.test_id = test_id
         self.full_video = full_video
         self.shuffle_seed = shuffle_seed
-        self.rebuttal = rebuttal
 
         self.img_folder = 'images'
         self.depth_folder = 'depth'
@@ -2488,7 +2425,6 @@ class ScannetPP(BaseStereoViewDataset):
             traj_all = traj[selected_positions]
 
         views = []
-        # img_idxs = img_idxs[:self.seq_length]
         selected_frames = deque(zip(img_idxs_all, intrinsics_all, traj_all))
         if self.shuffle_seed >= 0:
             selected_frames = shuffle_deque(selected_frames, seed=self.shuffle_seed)
@@ -2511,7 +2447,7 @@ class ScannetPP(BaseStereoViewDataset):
             camera_pose = camera_pose.astype(np.float32)
             intrinsics = intrinsics.astype(np.float32)
 
-            if resolution != (224, 224) or self.rebuttal:
+            if resolution != (224, 224):
                 rgb_image, depthmap, intrinsics = self._crop_resize_if_necessary(
                     rgb_image, depthmap, intrinsics, resolution, rng=rng, info=impath
                 )
@@ -2553,7 +2489,6 @@ class Tum(BaseStereoViewDataset):
         full_video=False,
         sample_pairs=False,
         shuffle_seed=-1,
-        rebuttal=False,
         seq_length=1,
         *args,
         ROOT,
@@ -2570,7 +2505,6 @@ class Tum(BaseStereoViewDataset):
         self.full_video = full_video
         self.sample_pairs = sample_pairs
         self.shuffle_seed = shuffle_seed
-        self.rebuttal = rebuttal
 
         self.img_folder = 'rgb_90'
         self.depth_folder = 'depth_90'
@@ -2596,7 +2530,6 @@ class Tum(BaseStereoViewDataset):
         data_path = osp.join(self.ROOT, scene_id, self.img_folder)
         num_files = len(os.listdir(data_path))
 
-        # img_idxs = os.listdir(data_path)
         img_idxs = [i for i in range(num_files)]
         img_idxs = select_frames(
             img_idxs,
@@ -2612,7 +2545,6 @@ class Tum(BaseStereoViewDataset):
         depth_names = sorted(os.listdir(osp.join(self.ROOT, scene_id, self.depth_folder)))
 
         views = []
-        # img_idxs = img_idxs[:self.seq_length]
         imgs_idxs = deque(img_idxs)
         if self.shuffle_seed >= 0:
             imgs_idxs = shuffle_deque(imgs_idxs, self.seq_length, self.shuffle_seed)
@@ -2648,7 +2580,7 @@ class Tum(BaseStereoViewDataset):
                 camera_pose[1,3] = ty
                 camera_pose[2,3] = tz
 
-            if resolution != (224, 224) or self.rebuttal:
+            if resolution != (224, 224):
                 rgb_image, depthmap, intrinsics = self._crop_resize_if_necessary(
                     rgb_image, depthmap, intrinsics_, resolution, rng=rng, info=impath
                 )
@@ -2665,20 +2597,6 @@ class Tum(BaseStereoViewDataset):
                 rgb_image, depthmap, intrinsics = cropping.crop_image_depthmap(
                     rgb_image, depthmap, intrinsics, crop_bbox
                 )
-
-            # h1,w1,_ = rgb_image.shape
-            # rgb_image = resize_cv2_image(rgb_image, 224*max(w1/h1, h1/w1))
-            # depthmap = resize_cv2_image(depthmap, 224*max(w1/h1, h1/w1))
-
-            # h,w,_ = rgb_image.shape
-
-            # cx, cy = w // 2, h // 2
-            # half = min(cx, cy)
-            # rgb_image = rgb_image[cy-half:cy+half, cx-half:cx+half, :]
-            # depthmap = depthmap[cy-half:cy+half, cx-half:cx+half]
-            # intrinsics_[0,2] = rgb_image.shape[1]//2
-            # intrinsics_[1,2] = rgb_image.shape[0]//2
-            # rgb_image = PIL.Image.fromarray(rgb_image)
 
             views.append(
                 dict(
