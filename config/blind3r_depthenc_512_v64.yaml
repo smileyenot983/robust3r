@@ -1,3 +1,4 @@
+data_root: ${oc.env:ROBUST3R_DATA_ROOT,data}
 model: "Blind3r(ARCroco3DStereoConfig(freeze='encoder', state_size=768, state_pe='2d', pos_embed='RoPE100',
   rgb_head=False, pose_head=True, patch_embed_cls='ManyAR_PatchEmbed',  img_size=(512, 512), head_type='dpt', output_mode='pts3d+pose',
   depth_mode=('exp', -inf, inf), conf_mode=('exp', 1, inf), pose_mode=('exp', -inf, inf),
@@ -13,7 +14,7 @@ model: "Blind3r(ARCroco3DStereoConfig(freeze='encoder', state_size=768, state_pe
   depth_prior_mode='${depth_prior_mode}', depth_encoder_enabled=${depth_encoder_enabled},
   depth_enc_depth=${depth_enc_depth}, depth_encoder_input_mode='${depth_encoder_input_mode}',
   freeze_depth_encoder=${freeze_depth_encoder}))"
-pretrained: checkpoints/blind3r_denc512_view16_bcore/checkpoint-last.pth
+pretrained: weights/checkpoint_v64_bcore1.pth
 load_only_encoder: False
 long_context: True
 fixed_length: False
@@ -81,61 +82,60 @@ train_common_args: >-
 
 waymo_train: >-
   Waymo_Multi(allow_repeat=${allow_repeat}, split='train',
-  ROOT="/workspace/gpfs_khafizov/preprocessed_cloud_wint/",
+  ROOT="${data_root}/preprocessed_cloud_wint/",
   ${train_common_args})
 co3d_train: >-
   Co3d_Multi(allow_repeat=${allow_repeat}, split='train',
-  ROOT='/workspace/gpfs_khafizov/co3d_processed',
-  ignored_scenes_path='/workspace/cut3r/config/co3d_ignore_blind3r_64.txt',
+  ROOT='${data_root}/co3d_processed',
+  ignored_scenes_path='config/co3d_ignore_blind3r_64.txt',
   ${train_common_args})
 scannetpp_train: >-
   ScanNetpp_Multi(allow_repeat=${allow_repeat}, split='train',
-  ROOT='/workspace/gpfs_khafizov/scannetpp_processed',
+  ROOT='${data_root}/scannetpp_processed',
   ${train_common_args})
 arkit_train: >-
   ARKitScenes_Multi(allow_repeat=${allow_repeat}, split='train',
-  ROOT='/workspace/gpfs_khafizov/arkitscenes_processed/',
+  ROOT='${data_root}/arkitscenes_processed/',
   ${train_common_args})
 arkit_high_train: >-
   ARKitScenesHighRes_Multi(allow_repeat=${allow_repeat}, split='train',
-  ROOT="/workspace/gpfs_khafizov/arkitscenes_processed_highres",
+  ROOT="${data_root}/arkitscenes_processed_highres",
   ${train_common_args})
 dl3dv_train: >-
   DL3DV_Multi(allow_repeat=${allow_repeat}, split='train',
-  ROOT="/workspace/gpfs_khafizov/dl3dv_loader/processed_dl3dv_ours",
+  ROOT="${data_root}/dl3dv_loader/processed_dl3dv_ours",
   ${train_common_args})
 wildrgbd_train: >-
   WildRGBD_Multi(allow_repeat=${allow_repeat}, split='train',
-  ROOT="/workspace/gpfs_voinov/wildrgbd_processed",
+  ROOT="${data_root}/wildrgbd_processed",
   ${train_common_args})
 scannet_train: >-
   ScanNet_Multi(allow_repeat=${allow_repeat}, split='train',
-  ROOT="/workspace/gpfs_khafizov/scannet_processed",
+  ROOT="${data_root}/scannet_processed",
   ${train_common_args})
 megadepth_train: >-
   MegaDepth_Multi(allow_repeat=${allow_repeat}, split="train",
-  ROOT="/workspace/gpfs_khafizov/megadepth_processed/",
+  ROOT="${data_root}/megadepth_processed/",
   ${train_common_args})
 tartan_train: >-
   TartanAir_Multi(allow_repeat=${allow_repeat}, split=None,
-  ROOT="/workspace/gpfs_khafizov/tartan_processed",
+  ROOT="${data_root}/tartan_processed",
   ${train_common_args})
 blendedmvs_train: >-
   BlendedMVS_Multi(allow_repeat=${allow_repeat}, split='train',
-  ROOT="/workspace/gpfs_khafizov/blendedmvs_processed",
+  ROOT="${data_root}/blendedmvs_processed",
   ${train_common_args})
 hypersim_train: >-
   HyperSim_Multi(allow_repeat=${allow_repeat}, split='train',
-  ROOT="/workspace/gpfs_khafizov/hypersim_processed",
+  ROOT="${data_root}/hypersim_processed",
   ${train_common_args})
 mapfree_train: >-
   MapFree_Multi(allow_repeat=False, split=None,
-  ROOT="/workspace/gpfs_khafizov/mapfree_processed/processed_mapfree_ours",
+  ROOT="${data_root}/mapfree_processed/processed_mapfree_ours",
   ${train_common_args})
 
-seven_test: SevenScenes_Multi(allow_repeat=False, split=None, ROOT="/workspace/gpfs_khafizov/seven_scenes/", resolution=(512,384), num_views=${num_test_views}, n_corres=${n_corres_test}, train_mode=False)
-# kitti_test: Kitti_Multi(allow_repeat=False, split=None, ROOT="/workspace/data/kitti/depth_selection/val_selection_cropped", resolution=[(512, 384), (512, 336), (512, 288), (512, 256), (512, 208), (512, 144), (384, 512), (336, 512), (288, 512), (256, 512)], seed=42, num_views=${num_test_views}, n_corres=${n_corres_test}, train_mode=False)
-waymo_test: Waymo_Multi(allow_repeat=False, split='test', ROOT="/workspace/gpfs_khafizov/preprocessed_cloud_wint/", resolution=(512, 384), seed=42, num_views=${num_test_views}, n_corres=${n_corres_test}, train_mode=False)
+seven_test: SevenScenes_Multi(allow_repeat=False, split=None, ROOT="${data_root}/seven_scenes/", resolution=(512,384), num_views=${num_test_views}, n_corres=${n_corres_test}, train_mode=False)
+waymo_test: Waymo_Multi(allow_repeat=False, split='test', ROOT="${data_root}/preprocessed_cloud_wint/", resolution=(512, 384), seed=42, num_views=${num_test_views}, n_corres=${n_corres_test}, train_mode=False)
 
 train_dataset: >
   4500 @ ${co3d_train} +
@@ -202,7 +202,6 @@ raymap_only: False
 rgb_only: False
 
 test_masked: True
-# eval_modes: null
 eval_modes: [rgb_only, rgb_depth, rgb_pose, rgb_all, no_rgb_all, no_rgb_depth]
 plucker: False
 
