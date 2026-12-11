@@ -24,7 +24,7 @@ datasets are needed for the example; the full configuration uses a larger mixtur
 CUDA_VISIBLE_DEVICES=0 NUM_PROCESSES=1 \
   bash bash_scripts/train_robust3r.sh \
   --config-name blind3r_depthenc_512_v64 \
-  pretrained=weights/checkpoint_v64_afgimg.pth resume=null \
+  pretrained=weights/checkpoint_v64_bcore1.pth resume=null \
   freeze_depth_encoder=True \
   'train_dataset="1000 @ ${scannetpp_train}"' \
   'test_dataset="100 @ ${seven_test}"' \
@@ -44,18 +44,17 @@ training checkpoint saved by the trainer. Choose a new `exp_name` for a new run.
 The default config's intermediate initialization path is a local training
 artifact, so override `pretrained` with an available checkpoint as above.
 
-The retained training configs use `model_update_type=cut3r`. The published
-`checkpoint_v64_afgimg.pth` stores `model_update_type=state_afg_img_ttt3r`;
-to fine-tune with that update rule, pass
-`model_update_type=state_afg_img_ttt3r` explicitly. Image AFG + TTT3R is also the
-inference/evaluation default. To train with TTT3R without AFG, pass
+The retained training configs and the published `checkpoint_v64_bcore1.pth`
+use `model_update_type=cut3r`. Image AFG + TTT3R is the inference/evaluation
+default; to fine-tune with that update rule, pass
+`model_update_type=state_afg_img_ttt3r` explicitly. To train with TTT3R without AFG, pass
 `model_update_type=ttt3r`.
 
 For a short training/validation check with the same data paths:
 
 ```bash
 bash bash_scripts/train_robust3r.sh \
-  pretrained=weights/checkpoint_v64_afgimg.pth resume=null \
+  pretrained=weights/checkpoint_v64_bcore1.pth resume=null \
   freeze_depth_encoder=True \
   'train_dataset="8 @ ${scannetpp_train}"' \
   'test_dataset="2 @ ${seven_test}"' \

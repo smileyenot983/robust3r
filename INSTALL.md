@@ -30,16 +30,16 @@ Download the published checkpoint from the pinned revision and verify its SHA-25
 
 ```bash
 mkdir -p weights
-curl -fL https://huggingface.co/smileyenot983/robust3r/resolve/4bd7a86c894beb2dbfd6ab71991ccfa5d00c7293/checkpoint_v64_afgimg.pth \
-  -o weights/checkpoint_v64_afgimg.pth
-echo '5d14dae2a328986402dd89ea3f794b570f075d0253c127c4a6ed1bf91125e913  weights/checkpoint_v64_afgimg.pth' | sha256sum -c -
+curl -fL https://huggingface.co/smileyenot983/robust3r/resolve/38e6d94c3690ce1e0af572aa4aa444c0ddbef4ef/checkpoint_v64_bcore1.pth \
+  -o weights/checkpoint_v64_bcore1.pth
+echo 'dc5a7704ddb01328f247c93879f4a34973540b7a362220325447fb407741cb22  weights/checkpoint_v64_bcore1.pth' | sha256sum -c -
 ```
 
-The examples below use the published `weights/checkpoint_v64_afgimg.pth`.
+The examples below use the published `weights/checkpoint_v64_bcore1.pth`.
 Checkpoints and datasets are distributed separately.
 
 Inference, evaluation, and runtime profiling default to image AFG + TTT3R
-(`state_afg_img_ttt3r`), matching the published checkpoint. Use
+(`state_afg_img_ttt3r`). Use
 `--model-update-type cut3r`, `ttt3r`, or `state_afg_pose_ttt3r` to select another
 state update.
 
@@ -49,7 +49,7 @@ Run RGB-only inference on an included four-image 7Scenes sequence:
 
 ```bash
 bash bash_scripts/inference_robust3r.sh \
-  --checkpoint weights/checkpoint_v64_afgimg.pth \
+  --checkpoint weights/checkpoint_v64_bcore1.pth \
   --images-dir example_data/chess/image \
   --prefix-lengths 4 --output-dir eval_results/example
 ```
@@ -71,7 +71,7 @@ For geometry-conditioned inference, provide matched folders and select a scenari
 
 ```bash
 bash bash_scripts/inference_robust3r.sh \
-  --checkpoint weights/checkpoint_v64_afgimg.pth \
+  --checkpoint weights/checkpoint_v64_bcore1.pth \
   --images-dir example_data/chess/image --depths-dir example_data/chess/depth \
   --poses-dir example_data/chess/pose \
   --intrinsics example_data/chess/intrinsics.txt \
@@ -116,7 +116,7 @@ pose = prediction["camera_to_world"]
 ```bash
 CUDA_VISIBLE_DEVICES=0 NUM_PROCESSES=1 \
   bash bash_scripts/train_robust3r.sh \
-  pretrained=weights/checkpoint_v64_afgimg.pth resume=null freeze_depth_encoder=True
+  pretrained=weights/checkpoint_v64_bcore1.pth resume=null freeze_depth_encoder=True
 ```
 
 Set dataset roots before training. `--config-name` selects a retained 4-, 16-, or
@@ -126,13 +126,13 @@ All training loaders and preprocessing scripts are unchanged.
 ## Evaluation and runtime
 
 ```bash
-CHECKPOINT=weights/checkpoint_v64_afgimg.pth \
+CHECKPOINT=weights/checkpoint_v64_bcore1.pth \
 SEVEN_SCENES_ROOT=/data/7scenes \
   bash eval/benchmark/run.sh --datasets 7scenes \
   --scenarios input_modalities --num-views 16 --seq-length 16
 
 python eval/benchmark/profile_inference.py \
-  --checkpoint weights/checkpoint_v64_afgimg.pth \
+  --checkpoint weights/checkpoint_v64_bcore1.pth \
   --resolution 384 512 --num-views 16 --precision fp32
 ```
 

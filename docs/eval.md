@@ -2,8 +2,8 @@
 
 The public evaluator is `eval/benchmark/`. It evaluates Robust3R reconstruction,
 depth, and camera trajectories under the same selected frames and input scenario.
-The default state update is image AFG + TTT3R (`state_afg_img_ttt3r`), matching
-the published checkpoint. `--model-update-type cut3r` selects the CUT3R baseline
+The default state update is image AFG + TTT3R (`state_afg_img_ttt3r`).
+`--model-update-type cut3r` selects the CUT3R baseline
 used in earlier comparisons; `--model-update-type ttt3r` selects TTT3R without AFG.
 The runtime profiler accepts the same flag.
 Run from the repository root:
@@ -12,7 +12,7 @@ Run from the repository root:
 bash eval/benchmark/run.sh --list-datasets
 bash eval/benchmark/run.sh --list-scenarios
 
-CHECKPOINT=weights/checkpoint_v64_afgimg.pth SEVEN_SCENES_ROOT=/data/7scenes \
+CHECKPOINT=weights/checkpoint_v64_bcore1.pth SEVEN_SCENES_ROOT=/data/7scenes \
   bash eval/benchmark/run.sh \
   --datasets 7scenes --scenarios input_modalities \
   --num-views 16 --seq-length 16 --precision fp32 \
@@ -29,7 +29,7 @@ For synthetic inference latency, throughput, and GPU memory profiling:
 
 ```bash
 python eval/benchmark/profile_inference.py \
-  --checkpoint weights/checkpoint_v64_afgimg.pth \
+  --checkpoint weights/checkpoint_v64_bcore1.pth \
   --resolution 384 512 --num-views 16 --precision fp32
 ```
 
