@@ -20,6 +20,11 @@ python -m pip install -r requirements.txt
 (cd src/croco/models/curope && python setup.py build_ext --inplace)
 ```
 
+The RoPE kernel build needs a CUDA toolkit (`nvcc`) whose major version matches
+the one PyTorch was built with (12.x for the pinned PyTorch 2.5.1); point
+`CUDA_HOME` at a matching toolkit if the system default differs. Without the
+compiled kernel, a slower PyTorch implementation is used and a warning is printed.
+
 The supported baseline uses PyTorch 2.5.1, torchvision 0.20.1, Accelerate 1.10.0,
 Trackio 0.8.1, and Open3D 0.19.0 on an NVIDIA A40. Dataset-specific preprocessing
 packages are described in [preprocess.md](docs/preprocess.md). Gaussian rendering
