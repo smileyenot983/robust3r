@@ -124,9 +124,10 @@ CUDA_VISIBLE_DEVICES=0 NUM_PROCESSES=1 \
   pretrained=weights/checkpoint_v64_bcore1.pth resume=null freeze_depth_encoder=True
 ```
 
-Set dataset roots before training. `--config-name` selects a retained 4-, 16-, or
-64-view config. See [training](docs/train.md) and [preprocessing](docs/preprocess.md).
-All training loaders and preprocessing scripts are unchanged.
+Set `ROBUST3R_DATA_ROOT` (or the override `data_root=...`) to the directory
+holding the prepared datasets before training. `--config-name` selects a retained
+4-, 16-, or 64-view config. See [training](docs/train.md) and
+[preprocessing](docs/preprocess.md).
 
 ## Evaluation and runtime
 

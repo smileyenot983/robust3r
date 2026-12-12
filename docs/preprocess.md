@@ -450,7 +450,7 @@ You can then download the following components:
 
 After downloading, merge the components using the provided script:
 ```
-python3 merge_dl3dv.py # remember to change necessary paths
+python3 datasets_preprocess/merge_dl3dv.py --src-base /path/to/processed_dl3dv --dst-base /path/to/processed_dl3dv_ours_rgb_cam_1 --dry-run
 ```
 
 ## [Dynamic Replica](https://github.com/facebookresearch/dynamic_stereo)

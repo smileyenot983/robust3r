@@ -24,7 +24,6 @@ from math import inf  # Used by saved model expressions.
 from transformers import PreTrainedModel
 from dust3r.architectures.Blind3r import Blind3r, ARCroco3DStereoConfig, strip_module
 
-
 from dust3r.datasets import get_data_loader
 from dust3r.datasets.base.base_multiview_dataset import (
     BAD_POSE_JUMP_PROB,
@@ -58,7 +57,6 @@ printer = get_logger(__name__)
 logging.getLogger("httpcore").setLevel(logging.WARNING)
 
 import trackio
-        
 
 def setup_for_distributed(accelerator: Accelerator):
     """
@@ -135,7 +133,6 @@ def save_current_code(outdir):
     )
     return dst_dir
 
-
 def _to_loggable_scalar(value):
     if isinstance(value, torch.Tensor):
         if value.ndim > 0:
@@ -147,7 +144,6 @@ def _to_loggable_scalar(value):
         return float(value)
     return None
 
-
 TRACKIO_TRAIN_KEYS = {
     "loss",
     "pose_loss",
@@ -157,7 +153,6 @@ TRACKIO_TEST_KEYS = {
     "loss_avg",
     "pose_loss_avg",
 }
-
 
 def _log_trackio_scalars(prefix, stats, step):
     if prefix == "train":
@@ -179,7 +174,6 @@ def _log_trackio_scalars(prefix, stats, step):
     if payload:
         trackio.log(payload, step=step)
 
-
 def _json_ready_stats(stats):
     out = {}
     for name, value in stats.items():
@@ -187,7 +181,6 @@ def _json_ready_stats(stats):
         if scalar is not None:
             out[name] = scalar
     return out
-
 
 BLIND3R_EVAL_MODES = [
     "rgb_only",
@@ -215,7 +208,6 @@ DEFAULT_SAVE_PCD_MODES = ("rgb_only", "rgb_all", "no_rgb_all")
 PRIOR_CASE_ABSENT = 0
 PRIOR_CASE_CLEAN = 1
 PRIOR_CASE_WRONG = 4
-
 
 def _resolve_blind3r_eval_modes(args):
     if not ("test_masked" in args and args.test_masked):
@@ -246,7 +238,6 @@ def _resolve_blind3r_eval_modes(args):
         raise ValueError("eval_modes was provided but no valid mode names were found")
     return modes
 
-
 def _resolve_save_pcd_modes(args):
     save_pcd_modes = getattr(args, "save_pcd_modes", None)
     if save_pcd_modes is None:
@@ -271,7 +262,6 @@ def _resolve_save_pcd_modes(args):
         )
     return set(modes)
 
-
 def _get_nonnegative_int_arg(args, name, default):
     value = getattr(args, name, default)
     if value is None:
@@ -280,7 +270,6 @@ def _get_nonnegative_int_arg(args, name, default):
     if value < 0:
         raise ValueError(f"{name} must be non-negative, got {value}")
     return value
-
 
 def _should_save_eval_pcd(
     save_pcd_modes, save_pcd_num_batches, modality_mask, batch_idx
@@ -291,13 +280,11 @@ def _should_save_eval_pcd(
         and batch_idx < save_pcd_num_batches
     )
 
-
 def _safe_path_component(value):
     value = str(value).strip()
     safe = "".join(c if c.isalnum() or c in "._-" else "_" for c in value)
     safe = safe.strip("._")
     return safe or "dataset"
-
 
 def _save_eval_pcd_samples(batch, preds, viz_dir, modality_mask, batch_idx, args):
     save_pcd_num_samples = _get_nonnegative_int_arg(args, "save_pcd_num_samples", 1)
@@ -334,10 +321,8 @@ def _save_eval_pcd_samples(batch, preds, viz_dir, modality_mask, batch_idx, args
         print(f"Saving debug cloud to {filepath}...")
         save_ply(filepath, full_pts, full_colors)
 
-
 def _set_bool_like(value, reference):
     return torch.full_like(reference, bool(value), dtype=torch.bool)
-
 
 def _set_long_like(value, reference):
     if isinstance(reference, torch.Tensor):
@@ -348,13 +333,11 @@ def _set_long_like(value, reference):
         device = None
     return torch.full(shape, int(value), dtype=torch.long, device=device)
 
-
 def _reset_clean_priors(view):
     view["camera_pose_noised"] = view["camera_pose"].clone()
     view["camera_intrinsics_noised"] = view["camera_intrinsics"].clone()
     if "depthmap" in view:
         view["depthmap_noised"] = view["depthmap"].clone()
-
 
 def _random_rotation(batch_size, max_deg, device, dtype):
     """
@@ -389,7 +372,6 @@ def _random_rotation(batch_size, max_deg, device, dtype):
     R[:, 2, 2] = c + z * z * C
 
     return R
-
 
 def _make_bad_pose(
     camera_pose,
@@ -442,7 +424,6 @@ def _make_bad_pose(
 
     return bad_pose
 
-
 def _make_bad_intrinsics(camera_intrinsics, img, severe=True):
     """
     Create a realistic bad intrinsics prior.
@@ -481,7 +462,6 @@ def _make_bad_intrinsics(camera_intrinsics, img, severe=True):
     K[:, 1, 2] = K[:, 1, 2] + cy_shift
 
     return K
-
 
 def _make_bad_depth(depthmap, severe=True):
     """
@@ -556,10 +536,8 @@ def _set_eval_presence(view, pose, intrinsics, depth):
         view["depth_present"],
     )
 
-
 def _set_eval_img_mask(view, img):
     view["img_mask"] = _set_bool_like(img, view["img_mask"])
-
 
 def _mark_eval_prior_wrong(view, pose=False, intrinsics=False, depth=False):
     if pose:
@@ -568,7 +546,6 @@ def _mark_eval_prior_wrong(view, pose=False, intrinsics=False, depth=False):
         view["intrinsics_prior_case"] = _set_long_like(PRIOR_CASE_WRONG, view["intrinsics_present"])
     if depth:
         view["depth_prior_case"] = _set_long_like(PRIOR_CASE_WRONG, view["depth_present"])
-
 
 def _apply_eval_mode(batch, eval_mode, batch_idx=0):
     """
@@ -664,7 +641,6 @@ def _apply_eval_mode(batch, eval_mode, batch_idx=0):
         _set_eval_img_mask(view, img)
         _set_eval_presence(view, pose, intrinsics, depth)
 
-
 def train(args):
 
     print(f"args.exp_name: {args.exp_name}")
@@ -711,7 +687,6 @@ def train(args):
     if accelerator.is_main_process and args.save_code:
         dst_dir = save_current_code(outdir=args.output_dir)
         printer.info(f"Saving current code to {dst_dir}")
-
 
     printer.info("job dir: {}".format(os.path.dirname(os.path.realpath(__file__))))
 
@@ -866,7 +841,6 @@ def train(args):
         # Test on multiple datasets
         new_best = False
         if epoch >= 0 and args.eval_freq > 0 and epoch % args.eval_freq == 0:
-            # test_stats[dataset_name] = stats
             test_stats = {}
             for test_name, testset in data_loader_test.items():
 
@@ -893,7 +867,6 @@ def train(args):
 
                     if accelerator.is_main_process:
                         _log_trackio_scalars(f"test/{test_stats_name}", stats, step=epoch)
-          
 
         # Save more stuff
         write_log_stats(epoch, train_stats, test_stats)
@@ -929,7 +902,6 @@ def train(args):
 
     save_final_model(accelerator, args, args.epochs, model, best_so_far=best_so_far)
 
-
 def save_final_model(accelerator, args, epoch, model_without_ddp, best_so_far=None):
     output_dir = Path(args.output_dir)
     checkpoint_path = output_dir / "checkpoint-final.pth"
@@ -947,7 +919,6 @@ def save_final_model(accelerator, args, epoch, model_without_ddp, best_so_far=No
     printer.info(f">> Saving model to {checkpoint_path} ...")
     misc.save_on_master(accelerator, to_save, checkpoint_path)
 
-
 def build_dataset(dataset, batch_size, num_workers, accelerator, test=False, fixed_length=False):
     split = ["Train", "Test"][test]
     printer.info(f"Building {split} Data loader for dataset: {dataset}")
@@ -962,7 +933,6 @@ def build_dataset(dataset, batch_size, num_workers, accelerator, test=False, fix
         fixed_length=fixed_length
     )
     return loader
-
 
 def train_one_epoch(
     model: torch.nn.Module,
@@ -1068,7 +1038,6 @@ def train_one_epoch(
                     f"saved diagnostic batch to {diag_path}"
                 )
 
-            # with torch.autograd.detect_anomaly(False):
             if not result.get("already_backprop", False):
                 loss_scaler(
                     loss,
@@ -1123,7 +1092,6 @@ def train_one_epoch(
                     if isinstance(val, dict):
                         continue
                     log_writer.add_scalar("train_" + name, val, step)
-                    # accelerator.log({f"train_{name}" : val}, 1000*epoch)
 
             if tb_vis_img:
                 if log_writer is None:
@@ -1149,13 +1117,6 @@ def train_one_epoch(
                             gt_depths_cross[k].detach().cpu()
                         )
 
-                # imgs_stacked_dict = get_vis_imgs_new(
-                #     loss_details, args.num_imgs_vis, curr_num_view, is_metric=is_metric
-                # )
-                # for name, imgs_stacked in imgs_stacked_dict.items():
-                #     log_writer.add_images(
-                #         "train" + "/" + name, imgs_stacked, step, dataformats="HWC"
-                #     )
                 del batch
 
         if (
@@ -1170,7 +1131,6 @@ def train_one_epoch(
     metric_logger.synchronize_between_processes(accelerator)
     printer.info("Averaged stats: %s", metric_logger)
     return {k: meter.global_avg for k, meter in metric_logger.meters.items()}
-
 
 @torch.no_grad()
 def test_one_epoch(
@@ -1241,11 +1201,9 @@ def test_one_epoch(
         loss_value, loss_details = result["loss"]  # criterion returns two values
         metric_logger.update(loss=float(loss_value), **loss_details)
 
-
     printer.info("Averaged stats: %s", metric_logger)
 
     aggs = [("avg", "global_avg"), ("med", "median")]
-    # aggs = [("avg", "global_avg")]
     results = {
         f"{k}_{tag}": getattr(meter, attr)
         for k, meter in metric_logger.meters.items()
@@ -1265,7 +1223,6 @@ def test_one_epoch(
                 log_name = f"{prefix}_{name}"
             
             log_writer.add_scalar(f"{log_name}", val, 1000 * epoch)
-            # accelerator.log({f"{log_name}" : val}, 1000*epoch)
 
         depths_self, gt_depths_self = get_render_results(
             batch, result["pred"], self_view=True
@@ -1279,28 +1236,15 @@ def test_one_epoch(
             loss_details[f"pred_depth_{k+1}"] = depths_cross[k].detach().cpu()
             loss_details[f"gt_depth_{k+1}"] = gt_depths_cross[k].detach().cpu()
 
-        # imgs_stacked_dict = get_vis_imgs_new(
-        #     loss_details,
-        #     args.num_imgs_vis,
-        #     args.num_test_views,
-        #     is_metric=batch[0]["is_metric"],
-        # )
-        # for name, imgs_stacked in imgs_stacked_dict.items():
-        #     log_writer.add_images(
-        #         prefix + "/" + name, imgs_stacked, 1000 * epoch, dataformats="HWC"
-        #     )
-
     del loss_details, loss_value, batch
     torch.cuda.empty_cache()
 
     return results
 
-
 def batch_append(original_list, new_list):
     for sublist, new_item in zip(original_list, new_list):
         sublist.append(new_item)
     return original_list
-
 
 def gen_mask_indicator(img_mask_list, ray_mask_list, num_views, h, w):
     output = []
@@ -1316,7 +1260,6 @@ def gen_mask_indicator(img_mask_list, ray_mask_list, num_views, h, w):
             out[:, i * w : (i + 1) * w] += offset
         output.append(out)
     return output
-
 
 def vis_and_cat(
     gt_imgs,
@@ -1415,7 +1358,6 @@ def vis_and_cat(
         dim=0,
     )
     return out
-
 
 def get_vis_imgs_new(loss_details, num_imgs_vis, num_views, is_metric):
     ret_dict = {}
@@ -1552,7 +1494,6 @@ def get_vis_imgs_new(loss_details, num_imgs_vis, num_views, is_metric):
         ret_dict[f"imgs_{i}"] = out
     return ret_dict
 
-
 @hydra.main(
     version_base=None,
     config_path=str(os.path.dirname(os.path.abspath(__file__))) + "/../config",
@@ -1563,7 +1504,6 @@ def run(cfg: OmegaConf):
     logdir = pathlib.Path(cfg.logdir)
     logdir.mkdir(parents=True, exist_ok=True)
     train(cfg)
-
 
 if __name__ == "__main__":
     record(run)()

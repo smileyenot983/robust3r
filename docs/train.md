@@ -16,9 +16,12 @@ them consecutively reproduces the published model or paper scores.
 
 Install the environment from the [installation guide](../INSTALL.md), prepare data following
 [preprocess.md](preprocess.md), and run commands from the repository root.
-For this example, update the `ROOT` paths in `scannetpp_train` and `seven_test`
-in [the 64-view config](../config/blind3r_depthenc_512_v64.yaml). Only those two
-datasets are needed for the example; the full configuration uses a larger mixture.
+Dataset roots in the training configs are subdirectories of `data_root`, which
+defaults to `data/` and can be set with `ROBUST3R_DATA_ROOT=/path` or the Hydra
+override `data_root=/path`. The example needs only `scannetpp_processed` and
+`seven_scenes` under it (see `scannetpp_train` and `seven_test` in
+[the 64-view config](../config/blind3r_depthenc_512_v64.yaml)); the full
+configuration uses a larger mixture.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 NUM_PROCESSES=1 \
@@ -41,8 +44,7 @@ also freezes the depth encoder, matching the saved release checkpoint;
 Use `pretrained=...` to initialize a new fine-tuning run. The release checkpoint
 does not contain optimizer/scaler state; use `resume=...` only with a full
 training checkpoint saved by the trainer. Choose a new `exp_name` for a new run.
-The default config's intermediate initialization path is a local training
-artifact, so override `pretrained` with an available checkpoint as above.
+The configs initialize from `weights/checkpoint_v64_bcore1.pth` by default.
 
 The retained training configs and the published `checkpoint_v64_bcore1.pth`
 use `model_update_type=cut3r`. Image AFG + TTT3R is the inference/evaluation

@@ -9,7 +9,7 @@
 [Peter Wonka](https://peterwonka.net/),
 [Evgeny Burnaev](https://scholar.google.com/citations?user=pCRdcOwAAAAJ)
 
-**AAAI 2027** · [Paper](https://smileyenot983.github.io/robust3r/static/documents/robust3r_paper.pdf)
+**AAAI 2027** · [Paper](https://arxiv.org/abs/2612.06591)
 · [Project page](https://smileyenot983.github.io/robust3r/)
 · [Weights](https://huggingface.co/smileyenot983/robust3r)
 
