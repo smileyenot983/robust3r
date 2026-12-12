@@ -1,7 +1,7 @@
 version: 2
 run:
   model_name: Blind3r
-  checkpoint: weights/checkpoint_v64_afgimg.pth
+  checkpoint: weights/checkpoint_v64_bcore1.pth
   model_update_type: state_afg_img_ttt3r
   afg_tau: null
   afg_pose_tau: null

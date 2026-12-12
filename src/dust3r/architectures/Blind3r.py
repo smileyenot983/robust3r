@@ -27,7 +27,6 @@ from dust3r.utils.misc import (
     transpose_to_landscape,
 )
 
-
 # Retain the configuration/output names used by saved checkpoint model strings.
 @dataclass
 class ARCroco3DStereoOutput(ModelOutput):
@@ -35,8 +34,6 @@ class ARCroco3DStereoOutput(ModelOutput):
 
     ress: Optional[List[Any]] = None
     views: Optional[List[Any]] = None
-
-
 
 def strip_module(state_dict):
     """
@@ -51,8 +48,6 @@ def strip_module(state_dict):
         name = k[7:] if k.startswith("module.") else k
         new_state_dict[name] = v
     return new_state_dict
-
-
 
 class ARCroco3DStereoConfig(PretrainedConfig):
     model_type = "arcroco_3d_stereo"
@@ -146,8 +141,6 @@ class ARCroco3DStereoConfig(PretrainedConfig):
         self.afg_pose_tau = afg_pose_tau
         self.croco_kwargs = croco_kwargs
 
-
-
 class LocalMemory(nn.Module):
     def __init__(
         self,
@@ -232,8 +225,6 @@ class LocalMemory(nn.Module):
             x, _ = blk(x, mem, None, None)
         return x[..., -self.v_dim :]
 
-
-
 # The high-level contract is:
 # - encoder path: RGB only; missing RGB becomes a learned image token.
 # - decoder path: pose, intrinsics/rays, and depth enter as optional priors.
@@ -241,7 +232,6 @@ class LocalMemory(nn.Module):
 #   from dense evidence (RGB or depth).
 # The code intentionally keeps some legacy CUT3R/CroCo pieces so pretrained
 # checkpoints and shared entry points can still load this architecture.
-
 
 def matrix_to_rot6d(matrix):
     # Use the first two rotation-matrix columns as a continuous 6D rotation code.
@@ -315,7 +305,6 @@ def make_identity_prefuse(dim):
         layer.weight[:, :dim].copy_(torch.eye(dim))
     return layer
 
-
 class Blind3r(CroCoNet):
 
     config_class = ARCroco3DStereoConfig
@@ -337,7 +326,6 @@ class Blind3r(CroCoNet):
         self.prior_embed_dim = int(getattr(config, "prior_embed_dim", 256))
         self.prior_num_heads = int(getattr(config, "prior_num_heads", 8))
 
-
         self.prior_feedback_mode = getattr(config, "prior_feedback_mode", "none")
         if self.prior_feedback_mode not in ("none", "encoder_xs", "interleaved_xs"):
             raise ValueError(f"unsupported prior_feedback_mode={self.prior_feedback_mode!r}")
@@ -350,7 +338,6 @@ class Blind3r(CroCoNet):
             "additive_plucker_only",
         ):
             raise ValueError(f"unsupported prior_fusion_mode={self.prior_fusion_mode!r}")
-        
 
         self.use_plucker_additive = self.prior_fusion_mode in (
             "additive_plucker",
@@ -492,7 +479,6 @@ class Blind3r(CroCoNet):
             )
         self.prior_fusion_layers = prior_fusion_layers
 
-
         # create prior encoders for every prior
         self.dec_blocks_rotation = nn.ModuleList([
             Block(self.prior_embed_dim, self.prior_num_heads, mlp_ratio=self.croco_args.get("mlp_ratio", None),
@@ -563,7 +549,6 @@ class Blind3r(CroCoNet):
         self.depth_scale_adapters = nn.ModuleList([make_zero_conv(self.dec_embed_dim) for _ in range(prior_fusion_layers)])
         self.plucker_adapters = nn.ModuleList([make_zero_conv(self.dec_embed_dim) for _ in range(prior_fusion_layers)])
         self.pose_scale_adapters = nn.ModuleList([make_zero_conv(self.dec_embed_dim) for _ in range(prior_fusion_layers)])
-
 
     @classmethod
     def from_pretrained(cls, pretrained_model_name_or_path, **kw):
@@ -1649,7 +1634,6 @@ class Blind3r(CroCoNet):
 
         prior_layer_offset = 0
 
-
         final_output.append((f_state, f_img))
         for i in range(len(self.dec_blocks)):
             blk_state = self.dec_blocks_state[i]
@@ -1682,13 +1666,10 @@ class Blind3r(CroCoNet):
                     state_cross_attn_logits.append(cross_attn_logits)
                 else:
                     f_state, _ = blk_state(*final_output[-1][::+1], pos_state, pos_img)
-                
 
                 f_img, _ = blk_img(*final_output[-1][::-1], pos_img, pos_state)
 
-
             f_img = apply_prior_layer(i + prior_layer_offset, f_img)
-
 
             final_output.append((f_state, f_img))
             
@@ -1716,8 +1697,7 @@ class Blind3r(CroCoNet):
         # all decoder features needed by the prediction head.
         
         # inside _decoder: final_output.append((f_state, f_img))
-        
-        
+
         # new_state_feat[-1].shape: torch.Size([8, 768, 768])
         # dec[-1].shape: torch.Size([8, 197, 768])
         (
@@ -2014,7 +1994,6 @@ class Blind3r(CroCoNet):
 
     def _forward_impl(self, views, ret_state=False):
 
-
         # Full sequence forward:
         # 1. encode available RGB for all views,
         # 2. initialize recurrent state from view 0 token geometry,
@@ -2081,23 +2060,12 @@ class Blind3r(CroCoNet):
                     ray_dir=ray_dirs_noised, depth=views[i]["depthmap_noised"], extra_true_shape=views[i]["true_shape"],
                     translation_scale_known=views[i]["is_metric"],
                     prior_presence=views[i].get("_blind3r_prior_presence"),
-                    # fimg_cache=fimg_cache,
                     read_mask_bool=masks["read_mask_bool"],
                     return_state_cross_attn=self._return_state_cross_attn(i),
                 )
             with self._phase("state_and_ray_bookkeeping"):
                 out_pose_feat_i = dec[-1][:, 0:1]
                 new_mem = self.pose_retriever.update_mem(mem, global_img_feat_i, out_pose_feat_i)
-
-            # if self.fimg_fusion_mode == "final":
-            #     # local f_img window attention.
-            #     # dec: updated tokens(with pose token)
-            #     # current_fimg_tokens: non-updated tokens(without pose tokens)
-            #     dec, current_fimg_tokens = self._apply_fimg_window(
-            #         dec,
-            #         fimg_cache,
-            #         read_mask_bool=masks["read_mask_bool"],
-            #     )
 
             # The linear pose head expects a few decoder-depth snapshots, not
             # just the final layer.
@@ -2107,9 +2075,7 @@ class Blind3r(CroCoNet):
             with self._phase("prediction_head"):
                 head_input = [dec[0].float(), dec[self.dec_depth * 2 // 4][:, 1:].float(), dec[self.dec_depth * 3 // 4][:, 1:].float(), dec[self.dec_depth].float()]
                 res = self._downstream_head(head_input, shape[i], pos=pos_i)
-            
-            # res = self._attach_ray_dir_prediction(res, current_fimg_tokens, shape[i])
-            
+
             ress.append(res)
 
             with self._phase("state_and_ray_bookkeeping"):

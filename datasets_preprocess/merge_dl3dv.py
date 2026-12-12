@@ -1,16 +1,7 @@
+import argparse
 import os
 import shutil
 from tqdm import tqdm
-
-# Set these paths to your original and moved locations.
-src_base = "/path/to/processed_dl3dv"  # original location
-dst_base = "processed_dl3dv_ours"  # current (moved) location
-
-src_base = "/workspace/gpfs_khafizov/dl3dv_loader/processed_dl3dv_ours"
-dst_base = "/workspace/gpfs_khafizov/dl3dv_data/processed_dl3dv_ours_rgb_cam_1/processed_dl3dv_ours"
-
-# Set dry_run to True for testing (no changes made), and False to perform the actions.
-dry_run = False
 
 def merge_directories(source_dir, destination_dir, dry_run=False):
     """
@@ -50,39 +41,53 @@ def merge_directories(source_dir, destination_dir, dry_run=False):
             else:
                 shutil.move(source_item, dest_item)
 
-# Build a list of relative folder paths in dst_base.
-# This assumes the structure is: dst_base/f1/f2
-all_folders = []
-for f1 in os.listdir(dst_base):
-    f1_path = os.path.join(dst_base, f1)
-    if not os.path.isdir(f1_path):
-        continue
-    for f2 in os.listdir(f1_path):
-        all_folders.append(os.path.join(f1, f2))
+def main():
+    parser = argparse.ArgumentParser(
+        description="Merge downloaded DL3DV RGB/camera folders back into the processed DL3DV tree."
+    )
+    parser.add_argument("--src-base", required=True, help="processed DL3DV root to merge into")
+    parser.add_argument("--dst-base", required=True, help="downloaded component root (f1/f2 folders)")
+    parser.add_argument("--dry-run", action="store_true", help="print actions without moving files")
+    args = parser.parse_args()
+    src_base, dst_base, dry_run = args.src_base, args.dst_base, args.dry_run
 
-# Process each folder and move/merge it back to the original location.
-for folder in tqdm(all_folders, desc="Moving folders back"):
-    original_folder = os.path.join(src_base, folder)  # target location in the original path
-    moved_folder = os.path.join(dst_base, folder)       # current location
+    # Build a list of relative folder paths in dst_base.
+    # This assumes the structure is: dst_base/f1/f2
+    all_folders = []
+    for f1 in os.listdir(dst_base):
+        f1_path = os.path.join(dst_base, f1)
+        if not os.path.isdir(f1_path):
+            continue
+        for f2 in os.listdir(f1_path):
+            all_folders.append(os.path.join(f1, f2))
 
-    # Ensure the parent directory of the original folder exists.
-    parent_dir = os.path.dirname(original_folder)
-    if dry_run:
-        if not os.path.exists(parent_dir):
-            print(f"[Dry-run] Would create directory: {parent_dir}")
-    else:
-        os.makedirs(parent_dir, exist_ok=True)
+    # Process each folder and move/merge it back to the original location.
+    for folder in tqdm(all_folders, desc="Moving folders back"):
+        original_folder = os.path.join(src_base, folder)  # target location in the original path
+        moved_folder = os.path.join(dst_base, folder)       # current location
 
-    if not os.path.exists(original_folder):
+        # Ensure the parent directory of the original folder exists.
+        parent_dir = os.path.dirname(original_folder)
         if dry_run:
-            print(f"[Dry-run] Would move folder: {moved_folder} -> {original_folder}")
+            if not os.path.exists(parent_dir):
+                print(f"[Dry-run] Would create directory: {parent_dir}")
         else:
-            shutil.move(moved_folder, original_folder)
-    else:
-        merge_directories(moved_folder, original_folder, dry_run=dry_run)
-        # Remove the moved folder if it becomes empty.
-        if not os.listdir(moved_folder):
+            os.makedirs(parent_dir, exist_ok=True)
+
+        if not os.path.exists(original_folder):
             if dry_run:
-                print(f"[Dry-run] Would remove empty directory: {moved_folder}")
+                print(f"[Dry-run] Would move folder: {moved_folder} -> {original_folder}")
             else:
-                os.rmdir(moved_folder)
+                shutil.move(moved_folder, original_folder)
+        else:
+            merge_directories(moved_folder, original_folder, dry_run=dry_run)
+            # Remove the moved folder if it becomes empty.
+            if not os.listdir(moved_folder):
+                if dry_run:
+                    print(f"[Dry-run] Would remove empty directory: {moved_folder}")
+                else:
+                    os.rmdir(moved_folder)
+
+
+if __name__ == "__main__":
+    main()

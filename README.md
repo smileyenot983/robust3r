@@ -9,7 +9,7 @@
 [Peter Wonka](https://peterwonka.net/),
 [Evgeny Burnaev](https://scholar.google.com/citations?user=pCRdcOwAAAAJ)
 
-**AAAI 2027** · [Paper](https://smileyenot983.github.io/robust3r/static/documents/robust3r_paper.pdf)
+**AAAI 2027** · [Paper](https://arxiv.org/abs/2612.06591)
 · [Project page](https://smileyenot983.github.io/robust3r/)
 · [Weights](https://huggingface.co/smileyenot983/robust3r)
 
@@ -34,8 +34,9 @@ Run commands from the repository root. Docker Compose uses
 - [Evaluation and benchmarking](docs/eval.md)
 - [Dataset preparation](docs/preprocess.md)
 
-The published checkpoint is `checkpoint_v64_afgimg.pth`. Inference, evaluation,
-and profiling default to image AFG + TTT3R (`state_afg_img_ttt3r`).
+The published checkpoint is `checkpoint_v64_bcore1.pth`, which produced the
+paper's results. Inference, evaluation, and profiling default to image AFG +
+TTT3R (`state_afg_img_ttt3r`).
 
 ## TODO
 
